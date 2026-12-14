@@ -1,0 +1,51 @@
+{
+  "name": "Les 8 Blessures Émotionnelles — Williams Cadenet",
+  "short_name": "Williams Cadenet",
+  "description": "Comprendre et guérir les 8 blessures émotionnelles — Enseignements de Williams Cadenet © ®, Cilaos, La Réunion",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "theme_color": "#0a1628",
+  "background_color": "#0a1628",
+  "lang": "fr",
+  "categories": ["health", "education", "lifestyle"],
+  "icons": [
+    {
+      "src": "icons/favicon-32.png",
+      "sizes": "32x32",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/apple-touch-icon.png",
+      "sizes": "180x180",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Les 8 Blessures",
+      "url": "./index.html#blessures",
+      "description": "Accéder directement aux 8 blessures émotionnelles"
+    },
+    {
+      "name": "13 Phases du Deuil",
+      "url": "./index.html#phases",
+      "description": "Les 13 phases du chemin de guérison"
+    }
+  ]
+}
