@@ -1,7 +1,7 @@
 {
   "name": "Les 8 Blessures Émotionnelles — Williams Cadenet",
-  "short_name": "Williams Cadenet",
-  "description": "Comprendre et guérir les 8 blessures émotionnelles — Enseignements de Williams Cadenet © ®, Cilaos, La Réunion",
+  "short_name": "8 Blessures",
+  "description": "Comprendre et guérir les 8 blessures émotionnelles causes — Enseignements de Williams Cadenet, Cilaos, La Réunion",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
@@ -36,6 +36,7 @@
       "purpose": "any maskable"
     }
   ],
+  "screenshots": [],
   "shortcuts": [
     {
       "name": "Les 8 Blessures",

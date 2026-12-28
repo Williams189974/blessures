@@ -2,1080 +2,1001 @@
 <html lang="fr">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<link rel="manifest" href="./manifest.json">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="theme-color" content="#0a1628">
+<meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Williams Cadenet">
-<link rel="apple-touch-icon" href="./icons/apple-touch-icon.png">
-<link rel="icon" type="image/png" sizes="32x32" href="./icons/favicon-32.png">
-<title>Williams Cadenet © ® — Les 8 Blessures Émotionnelles</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Cinzel+Decorative:wght@400;700&family=Crimson+Pro:ital,wght@0,300;0,400;0,600;1,300;1,400&display=swap" rel="stylesheet">
+<meta name="application-name" content="8 Blessures — Williams Cadenet">
+<meta name="description" content="Comprendre et guérir les 8 blessures émotionnelles — Williams Cadenet, Cilaos La Réunion">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
+<title>Williams Cadenet — 8 Blessures Émotionnelles</title>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Crimson+Pro:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Cinzel+Decorative:wght@400;700&display=swap" rel="stylesheet">
 <style>
 :root {
   --navy: #0a1628;
-  --navy2: #0d1e38;
+  --navy2: #0f1f3d;
+  --navy3: #152743;
   --gold: #c9a84c;
-  --gold2: #e8c96e;
-  --gold-light: rgba(201,168,76,0.15);
-  --gold-border: rgba(201,168,76,0.35);
-  --text: #d4c5a9;
-  --text-light: #f0e6d3;
-  --text-dim: rgba(212,197,169,0.65);
-  --violet: #7b5ea7;
-  --violet2: #9b7ec8;
+  --gold2: #e8c97a;
+  --gold3: #f5e0a0;
+  --cream: #f5eed8;
+  --cream2: #e8dfc0;
+  --muted: rgba(245,238,216,0.55);
+  --muted2: rgba(245,238,216,0.3);
+  --radius: 14px;
+  --radius2: 8px;
 }
-* { box-sizing:border-box; margin:0; padding:0; }
-html { scroll-behavior:smooth; }
-body {
-  background: var(--navy);
-  color: var(--text);
-  font-family: 'Crimson Pro', Georgia, serif;
-  font-size: 1.05rem;
-  line-height: 1.75;
-  min-height: 100vh;
-  overflow-x: hidden;
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  background:var(--navy);
+  color:var(--cream);
+  font-family:'Crimson Pro',Georgia,serif;
+  font-size:17px;
+  line-height:1.7;
+  min-height:100vh;
+  overflow-x:hidden;
 }
 
-/* ── ÉTOILES ── */
-#stars-canvas { position:fixed; top:0; left:0; width:100%; height:100%; z-index:0; pointer-events:none; opacity:.55; }
+/* ─── STARS ─── */
+.stars{position:fixed;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:0;overflow:hidden}
+.star{position:absolute;background:var(--gold3);border-radius:50%;animation:twinkle var(--d,3s) ease-in-out infinite var(--delay,0s)}
+@keyframes twinkle{0%,100%{opacity:.15;transform:scale(1)}50%{opacity:.6;transform:scale(1.3)}}
 
-/* ── NAV ── */
-nav {
-  position: fixed; top:0; left:0; right:0; z-index:100;
-  background: rgba(10,22,40,0.97);
-  border-bottom: 1px solid var(--gold-border);
-  display: flex; align-items: center; justify-content: space-between;
-  padding: .55rem 1.5rem;
-  backdrop-filter: blur(12px);
+/* ─── NAV ─── */
+nav{
+  position:sticky;top:0;z-index:100;
+  background:rgba(10,22,40,0.94);
+  backdrop-filter:blur(12px);
+  border-bottom:1px solid rgba(201,168,76,0.2);
+  display:flex;align-items:center;gap:4px;
+  padding:0 1.5rem;
+  flex-wrap:wrap;
 }
-.nav-logo {
-  font-family: 'Cinzel Decorative', serif;
-  font-size: .85rem;
-  color: var(--gold);
-  letter-spacing:.06em;
+.nav-brand{
+  font-family:'Cinzel Decorative',serif;
+  font-size:13px;color:var(--gold);
+  padding:1rem 1rem 1rem 0;
+  margin-right:auto;
+  letter-spacing:.03em;
   white-space:nowrap;
 }
-.nav-links { display:flex; gap:.2rem; flex-wrap:wrap; }
-.nav-links button {
-  background: none; border:none; cursor:pointer;
-  font-family:'Cinzel',serif; font-size:.7rem;
-  color: var(--text-dim); letter-spacing:.08em;
-  padding:.4rem .7rem; border-radius:4px;
-  text-transform:uppercase; transition:color .2s, background .2s;
+.nav-btn{
+  background:none;border:none;cursor:pointer;
+  font-family:'Cinzel',serif;font-size:11.5px;letter-spacing:.08em;
+  color:var(--muted);padding:.85rem .75rem;
+  transition:color .2s;text-transform:uppercase;
+  white-space:nowrap;
 }
-.nav-links button:hover, .nav-links button.active {
-  color: var(--gold); background: var(--gold-light);
-}
+.nav-btn:hover,.nav-btn.active{color:var(--gold2)}
+.nav-btn.active{border-bottom:2px solid var(--gold)}
 
-/* ── SECTIONS ── */
-.section { display:none; padding: 6rem 1.5rem 3rem; max-width:1100px; margin:0 auto; position:relative; z-index:1; }
-.section.active { display:block; }
+/* ─── SECTIONS ─── */
+section{display:none;position:relative;z-index:1;min-height:calc(100vh - 52px)}
+section.active{display:block}
 
-/* ── ACCUEIL ── */
-.hero { text-align:center; padding: 2rem 0 3rem; }
-.mandala-wrap { width:200px; height:200px; margin:0 auto 2rem; position:relative; }
-.mandala-wrap svg { width:100%; height:100%; animation: rotateMandala 40s linear infinite; }
-@keyframes rotateMandala { to { transform:rotate(360deg); } }
-.hero h1 {
-  font-family: 'Cinzel Decorative', serif;
-  font-size: clamp(1.5rem,4vw,2.6rem);
-  color: var(--gold2);
-  line-height:1.3; margin-bottom:.6rem;
-  text-shadow:0 0 40px rgba(201,168,76,0.3);
-}
-.hero .subtitle {
-  font-family:'Cinzel',serif; font-size:.9rem;
-  color:var(--text-dim); letter-spacing:.12em;
-  text-transform:uppercase; margin-bottom:2rem;
-}
-.hero-desc { max-width:640px; margin:0 auto 2.5rem; font-size:1.1rem; color:var(--text-light); font-style:italic; }
-.btn-primary {
-  display:inline-block; background:linear-gradient(135deg,#b8912e,#e8c96e);
-  color:#0a1628; font-family:'Cinzel',serif; font-weight:700;
-  font-size:.85rem; letter-spacing:.1em; text-transform:uppercase;
-  padding:.8rem 2rem; border-radius:50px; border:none; cursor:pointer;
-  box-shadow:0 4px 20px rgba(201,168,76,0.35); transition:transform .2s,box-shadow .2s;
-}
-.btn-primary:hover { transform:translateY(-2px); box-shadow:0 6px 28px rgba(201,168,76,0.5); }
-.home-cards { display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:1.2rem; margin-top:3rem; }
-.home-card {
-  background:rgba(255,255,255,0.03); border:1px solid var(--gold-border);
-  border-radius:12px; padding:1.5rem; text-align:center;
-  transition:transform .2s,background .2s; cursor:pointer;
-}
-.home-card:hover { transform:translateY(-4px); background:rgba(201,168,76,0.07); }
-.home-card .icon { font-size:2rem; margin-bottom:.7rem; }
-.home-card h3 { font-family:'Cinzel',serif; font-size:.88rem; color:var(--gold); letter-spacing:.08em; margin-bottom:.5rem; }
-.home-card p { font-size:.92rem; color:var(--text-dim); }
-
-/* ── SECTION TITLE ── */
-.section-title {
-  font-family:'Cinzel Decorative',serif;
-  font-size:clamp(1.3rem,3vw,2rem);
-  color:var(--gold2); text-align:center;
-  margin-bottom:.5rem;
-}
-.section-sub {
-  text-align:center; color:var(--text-dim);
-  font-family:'Cinzel',serif; font-size:.8rem;
-  letter-spacing:.12em; text-transform:uppercase;
-  margin-bottom:2.5rem;
-}
-.divider { width:80px; height:1px; background:linear-gradient(90deg,transparent,var(--gold),transparent); margin:.8rem auto 2rem; }
-
-/* ── BLESSURES TABS ── */
-.wounds-tabs { display:flex; flex-wrap:wrap; gap:.5rem; justify-content:center; margin-bottom:2rem; }
-.wound-tab {
-  background:rgba(255,255,255,0.04); border:1px solid var(--gold-border);
-  border-radius:50px; padding:.45rem 1rem;
-  font-family:'Cinzel',serif; font-size:.72rem; letter-spacing:.07em;
-  color:var(--text-dim); cursor:pointer; transition:all .2s;
-  text-transform:uppercase;
-}
-.wound-tab:hover { color:var(--gold); border-color:var(--gold); }
-.wound-tab.active { background:var(--gold-light); border-color:var(--gold); color:var(--gold2); }
-
-.wound-card { display:none; animation:fadeIn .4s ease; }
-.wound-card.active { display:block; }
-@keyframes fadeIn { from{opacity:0;transform:translateY(8px)} to{opacity:1;transform:none} }
-
-.wcard {
-  background:rgba(255,255,255,0.03);
-  border:1px solid var(--gold-border);
-  border-radius:16px; padding:2rem;
-  position:relative; overflow:hidden;
-}
-.wcard::before {
-  content:''; position:absolute; top:0; left:0; right:0; height:3px;
-  background:var(--accent-color,var(--gold));
-}
-.wcard-header { display:flex; align-items:flex-start; gap:1.5rem; margin-bottom:1.8rem; flex-wrap:wrap; }
-.wcard-num {
-  font-family:'Cinzel Decorative',serif;
-  font-size:3rem; line-height:1; color:var(--accent-color,var(--gold));
-  opacity:.35; flex-shrink:0; min-width:60px;
-}
-.wcard-title { flex:1; }
-.wcard-title h2 { font-family:'Cinzel',serif; font-size:1.4rem; color:var(--gold2); margin-bottom:.3rem; }
-.wcard-title .cause { font-style:italic; color:var(--text-dim); font-size:1rem; }
-.wcard-meta { display:flex; flex-wrap:wrap; gap:.6rem; margin-bottom:1.8rem; }
-.meta-badge {
-  background:rgba(255,255,255,0.05); border:1px solid var(--gold-border);
-  border-radius:50px; padding:.3rem .9rem;
-  font-size:.8rem; color:var(--text-light);
-  display:flex; align-items:center; gap:.4rem;
-}
-.meta-badge span.label { color:var(--text-dim); font-size:.72rem; }
-
-.wcard-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:1.2rem; margin-bottom:1.5rem; }
-.wcard-block {
-  background:rgba(0,0,0,0.18); border-radius:10px;
-  padding:1.2rem; border-left:2px solid var(--accent-color,var(--gold));
-}
-.wcard-block h4 { font-family:'Cinzel',serif; font-size:.75rem; letter-spacing:.1em; color:var(--gold); text-transform:uppercase; margin-bottom:.7rem; }
-.wcard-block ul { padding-left:1.1rem; }
-.wcard-block ul li { margin-bottom:.3rem; font-size:.95rem; }
-
-.question-block {
-  background:linear-gradient(135deg,rgba(123,94,167,0.12),rgba(201,168,76,0.08));
-  border:1px solid rgba(123,94,167,0.4); border-radius:12px;
-  padding:1.3rem 1.5rem; margin-top:1.5rem;
+/* ─── HERO ─── */
+.hero{
+  text-align:center;padding:5rem 2rem 4rem;
   position:relative;
 }
-.question-block::before { content:'✦'; color:var(--violet2); margin-right:.5rem; }
-.question-block p { font-style:italic; font-size:1.05rem; color:var(--text-light); }
+.hero-mandala{
+  width:160px;height:160px;margin:0 auto 2rem;
+  position:relative;
+}
+.mandala-svg{animation:rotateMandala 40s linear infinite}
+@keyframes rotateMandala{to{transform:rotate(360deg)}}
+.hero h1{
+  font-family:'Cinzel Decorative',serif;
+  font-size:clamp(1.6rem,5vw,2.8rem);
+  color:var(--gold2);
+  line-height:1.25;
+  letter-spacing:.04em;
+  margin-bottom:1rem;
+}
+.hero-sub{
+  font-size:1.15rem;color:var(--cream2);font-style:italic;
+  max-width:620px;margin:0 auto 2.5rem;
+}
+.hero-divider{
+  width:120px;height:1px;background:linear-gradient(90deg,transparent,var(--gold),transparent);
+  margin:0 auto 2.5rem;
+}
+.hero-cards{
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+  gap:1rem;max-width:900px;margin:0 auto;
+}
+.hero-card{
+  background:rgba(201,168,76,0.06);border:1px solid rgba(201,168,76,0.18);
+  border-radius:var(--radius);padding:1.4rem;
+  cursor:pointer;transition:all .25s;text-align:left;
+}
+.hero-card:hover{
+  background:rgba(201,168,76,0.12);border-color:rgba(201,168,76,0.4);
+  transform:translateY(-3px);
+}
+.hero-card-icon{font-size:1.6rem;margin-bottom:.6rem}
+.hero-card-title{font-family:'Cinzel',serif;font-size:.85rem;letter-spacing:.08em;color:var(--gold2);text-transform:uppercase;margin-bottom:.3rem}
+.hero-card-desc{font-size:.95rem;color:var(--muted);line-height:1.5}
 
-.origine-block {
-  background:linear-gradient(135deg,rgba(10,22,40,0.9),rgba(30,15,60,0.9));
-  border:1px solid rgba(123,94,167,0.5); border-radius:14px;
-  padding:1.8rem; margin-top:1.5rem;
+/* ─── SECTION HEADER ─── */
+.sec-header{
+  text-align:center;padding:3.5rem 2rem 2rem;
 }
-.origine-block h4 { font-family:'Cinzel',serif; color:var(--violet2); letter-spacing:.1em; font-size:.85rem; text-transform:uppercase; margin-bottom:1rem; }
-.origine-block p { font-size:.97rem; margin-bottom:.8rem; }
-.origine-block p:last-child { margin-bottom:0; }
+.sec-header h2{
+  font-family:'Cinzel',serif;font-size:clamp(1.3rem,4vw,2rem);
+  color:var(--gold2);letter-spacing:.06em;margin-bottom:.7rem;
+}
+.sec-header p{font-size:1rem;color:var(--muted);max-width:600px;margin:0 auto}
+.gold-line{width:80px;height:1px;background:linear-gradient(90deg,transparent,var(--gold),transparent);margin:.8rem auto}
 
-/* ── PHASES ── */
-.phases-list { display:flex; flex-direction:column; gap:.8rem; }
-.phase-item {
-  background:rgba(255,255,255,0.03); border:1px solid var(--gold-border);
-  border-radius:10px; overflow:hidden;
+/* ─── BLESSURES GRID ─── */
+.wounds-container{max-width:1100px;margin:0 auto;padding:0 1.5rem 4rem}
+.wound-tabs{
+  display:flex;flex-wrap:wrap;gap:.5rem;
+  justify-content:center;margin-bottom:2.5rem;padding:0 1rem;
 }
-.phase-header {
-  display:flex; align-items:center; gap:1rem;
-  padding:1rem 1.2rem; cursor:pointer;
-  transition:background .2s;
+.wound-tab{
+  background:rgba(201,168,76,0.07);
+  border:1px solid rgba(201,168,76,0.2);
+  border-radius:50px;
+  padding:.45rem 1.1rem;
+  cursor:pointer;font-family:'Cinzel',serif;font-size:.78rem;
+  letter-spacing:.06em;color:var(--muted);
+  transition:all .2s;text-transform:uppercase;
+  display:flex;align-items:center;gap:.5rem;
 }
-.phase-header:hover { background:rgba(201,168,76,0.07); }
-.phase-num {
-  width:36px; height:36px; border-radius:50%;
-  background:var(--gold-light); border:1px solid var(--gold-border);
-  display:flex; align-items:center; justify-content:center;
-  font-family:'Cinzel',serif; font-size:.8rem; color:var(--gold); flex-shrink:0;
+.wound-tab:hover{color:var(--cream);border-color:rgba(201,168,76,0.45)}
+.wound-tab.active{
+  background:rgba(201,168,76,0.18);
+  border-color:var(--gold);color:var(--gold2);
 }
-.phase-title { font-family:'Cinzel',serif; font-size:.9rem; color:var(--text-light); flex:1; letter-spacing:.05em; }
-.phase-arrow { color:var(--gold); transition:transform .3s; font-size:.8rem; }
-.phase-item.open .phase-arrow { transform:rotate(180deg); }
-.phase-body { display:none; padding:0 1.2rem 1.2rem 3.5rem; font-size:.97rem; color:var(--text-dim); line-height:1.8; }
-.phase-item.open .phase-body { display:block; animation:fadeIn .3s ease; }
+.wound-dot{width:10px;height:10px;border-radius:50%;flex-shrink:0}
 
-/* ── GUÉRISON ── */
-.healing-steps { display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:1.2rem; margin-bottom:3rem; }
-.healing-step {
-  background:rgba(255,255,255,0.03); border:1px solid var(--gold-border);
-  border-radius:14px; padding:1.8rem; text-align:center;
-  position:relative; overflow:hidden;
+.wound-detail{
+  background:rgba(15,31,61,0.7);
+  border:1px solid rgba(201,168,76,0.2);
+  border-radius:var(--radius);
+  overflow:hidden;
+  animation:fadeIn .3s ease;
 }
-.healing-step .step-num {
-  font-family:'Cinzel Decorative',serif; font-size:3rem;
-  color:var(--gold); opacity:.2; line-height:1; margin-bottom:.5rem;
-}
-.healing-step h3 { font-family:'Cinzel',serif; font-size:.95rem; color:var(--gold2); letter-spacing:.08em; margin-bottom:.7rem; }
-.healing-step p { font-size:.95rem; color:var(--text-dim); }
+@keyframes fadeIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
 
-.accords-title { font-family:'Cinzel',serif; font-size:1.1rem; color:var(--gold); text-align:center; margin:2.5rem 0 1.5rem; letter-spacing:.08em; }
-.accords-list { display:flex; flex-direction:column; gap:.8rem; }
-.accord-item {
-  background:rgba(255,255,255,0.03); border:1px solid var(--gold-border);
-  border-radius:10px; padding:1.1rem 1.4rem;
-  display:flex; align-items:flex-start; gap:1rem;
+.wound-header{
+  padding:2rem;
+  border-bottom:1px solid rgba(201,168,76,0.15);
+  display:grid;grid-template-columns:1fr auto;gap:1rem;align-items:start;
 }
-.accord-num {
-  width:32px; height:32px; background:var(--gold-light);
-  border:1px solid var(--gold-border); border-radius:50%;
-  display:flex; align-items:center; justify-content:center;
-  font-family:'Cinzel',serif; font-size:.75rem; color:var(--gold); flex-shrink:0; margin-top:.1rem;
+.wound-number{
+  font-family:'Cinzel Decorative',serif;font-size:4rem;
+  color:rgba(201,168,76,0.12);line-height:1;
+  font-weight:700;
 }
-.accord-content h4 { font-family:'Cinzel',serif; font-size:.88rem; color:var(--gold2); margin-bottom:.3rem; }
-.accord-content p { font-size:.93rem; color:var(--text-dim); }
-
-/* ── SANTÉ ── */
-.sante-section { margin-top:3rem; padding-top:2.5rem; border-top:1px solid var(--gold-border); }
-.sante-title { font-family:'Cinzel',serif; font-size:1rem; color:var(--gold); text-align:center; letter-spacing:.1em; text-transform:uppercase; margin-bottom:.3rem; }
-.sante-sub { text-align:center; color:var(--text-dim); font-size:.88rem; font-style:italic; margin-bottom:2rem; }
-
-.breathing-table { width:100%; border-collapse:collapse; margin-bottom:2rem; }
-.breathing-table th { background:rgba(201,168,76,0.12); font-family:'Cinzel',serif; font-size:.75rem; letter-spacing:.08em; color:var(--gold); text-transform:uppercase; padding:.7rem .9rem; text-align:center; border:1px solid var(--gold-border); }
-.breathing-table td { padding:.6rem .9rem; text-align:center; border:1px solid rgba(201,168,76,0.12); font-size:.93rem; color:var(--text); }
-.breathing-table tr:hover td { background:rgba(201,168,76,0.05); }
-
-.yt-link {
-  display:flex; align-items:center; justify-content:center; gap:1rem;
-  background:rgba(255,0,0,0.08); border:1px solid rgba(255,80,80,0.3);
-  border-radius:12px; padding:1.2rem 1.5rem; margin-bottom:2rem;
-  text-decoration:none; transition:background .2s;
-  color:var(--text-light);
+.wound-title{
+  font-family:'Cinzel',serif;font-size:1.6rem;
+  color:var(--gold2);letter-spacing:.04em;
+  margin-bottom:.4rem;
 }
-.yt-link:hover { background:rgba(255,0,0,0.14); }
-.yt-icon { width:40px; height:40px; background:#ff0000; border-radius:10px; display:flex; align-items:center; justify-content:center; flex-shrink:0; }
-.yt-text strong { font-family:'Cinzel',serif; font-size:.88rem; color:var(--gold); display:block; }
-.yt-text span { font-size:.85rem; color:var(--text-dim); }
-
-.alim-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:1rem; margin-bottom:1.5rem; }
-.alim-card {
-  background:rgba(255,255,255,0.03); border:1px solid var(--gold-border);
-  border-radius:10px; padding:1.1rem; text-align:center;
+.wound-croyance{
+  font-style:italic;color:var(--muted);font-size:1rem;
+  border-left:2px solid var(--gold);padding-left:.8rem;
+  margin-top:.5rem;
 }
-.alim-card .emoji { font-size:1.8rem; margin-bottom:.5rem; }
-.alim-card h4 { font-family:'Cinzel',serif; font-size:.78rem; color:var(--gold); letter-spacing:.07em; margin-bottom:.4rem; }
-.alim-card p { font-size:.87rem; color:var(--text-dim); }
-.alim-warning {
-  background:rgba(200,50,50,0.1); border:1px solid rgba(200,50,50,0.35);
-  border-radius:10px; padding:1.2rem 1.4rem; margin-bottom:1rem;
+.wound-badges{display:flex;gap:.5rem;flex-wrap:wrap;margin-top:.8rem}
+.badge{
+  padding:.25rem .7rem;border-radius:50px;font-size:.78rem;
+  font-family:'Cinzel',serif;letter-spacing:.04em;
+  border:1px solid;
 }
-.alim-warning h4 { font-family:'Cinzel',serif; font-size:.8rem; color:#e07070; letter-spacing:.08em; margin-bottom:.6rem; }
-.alim-warning ul { padding-left:1.1rem; }
-.alim-warning ul li { font-size:.9rem; color:var(--text-dim); margin-bottom:.2rem; }
-.sante-note { font-size:.85rem; color:var(--text-dim); font-style:italic; text-align:center; margin-top:1rem; }
 
-/* ── PRATIQUE ── */
-.pratique-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:1.2rem; margin-bottom:2.5rem; }
-.pratique-card {
-  background:rgba(255,255,255,0.03); border:1px solid var(--gold-border);
-  border-radius:14px; padding:1.6rem;
+.wound-body{display:grid;grid-template-columns:1fr 1fr;gap:0}
+@media(max-width:680px){.wound-body{grid-template-columns:1fr}}
+.wound-col{padding:1.5rem;border-right:1px solid rgba(201,168,76,0.1)}
+.wound-col:last-child{border-right:none}
+.wound-col h4{
+  font-family:'Cinzel',serif;font-size:.8rem;letter-spacing:.1em;
+  text-transform:uppercase;color:var(--gold);
+  margin-bottom:.8rem;display:flex;align-items:center;gap:.5rem;
 }
-.pratique-card .picon { font-size:2rem; margin-bottom:.7rem; }
-.pratique-card h3 { font-family:'Cinzel',serif; font-size:.9rem; color:var(--gold2); letter-spacing:.07em; margin-bottom:.6rem; }
-.pratique-card p, .pratique-card ul { font-size:.93rem; color:var(--text-dim); }
-.pratique-card ul { padding-left:1.1rem; }
-.pratique-card ul li { margin-bottom:.3rem; }
-
-.illusions-title { font-family:'Cinzel',serif; color:var(--gold); font-size:1.05rem; text-align:center; letter-spacing:.08em; margin:2.5rem 0 1.5rem; }
-.illusions-list { display:flex; flex-direction:column; gap:.7rem; }
-.illusion-item {
-  background:rgba(123,94,167,0.08); border:1px solid rgba(123,94,167,0.3);
-  border-radius:10px; padding:1rem 1.3rem;
-  display:flex; align-items:center; gap:1rem;
+.wound-col h4::after{content:'';flex:1;height:1px;background:rgba(201,168,76,0.2)}
+.wound-col ul{list-style:none;padding:0}
+.wound-col ul li{
+  padding:.3rem 0 .3rem 1.2rem;
+  position:relative;font-size:.96rem;color:var(--cream2);
+  border-bottom:1px solid rgba(201,168,76,0.07);line-height:1.5;
 }
-.illusion-item .ill-num { font-family:'Cinzel',serif; font-size:.85rem; color:var(--violet2); min-width:24px; }
-.illusion-item p { font-size:.95rem; color:var(--text-light); }
-
-/* ── FOOTER ── */
-footer {
-  text-align:center; padding:2rem 1.5rem;
-  border-top:1px solid var(--gold-border);
-  color:var(--text-dim); font-size:.82rem;
-  position:relative; z-index:1;
+.wound-col ul li:last-child{border-bottom:none}
+.wound-col ul li::before{
+  content:'◆';position:absolute;left:0;top:.35rem;
+  font-size:.45rem;color:var(--gold);
 }
-footer strong { color:var(--gold); }
+.wound-footer{
+  padding:1.5rem 2rem;
+  background:rgba(201,168,76,0.04);
+  border-top:1px solid rgba(201,168,76,0.12);
+}
+.wound-question{
+  font-family:'Cinzel',serif;font-size:1rem;
+  color:var(--gold2);font-style:italic;
+  text-align:center;
+}
+.wound-meta{
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));
+  gap:.8rem;padding:1.2rem 2rem;
+  border-top:1px solid rgba(201,168,76,0.1);
+}
+.meta-item{text-align:center}
+.meta-label{font-family:'Cinzel',serif;font-size:.65rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:.3rem}
+.meta-value{font-size:.9rem;color:var(--cream2)}
+.meta-swatch{width:16px;height:16px;border-radius:50%;display:inline-block;vertical-align:middle;margin-right:.3rem}
 
-/* ── RESPONSIVE ── */
-@media (max-width:600px) {
-  nav { padding:.5rem 1rem; }
-  .nav-logo { font-size:.72rem; }
-  .nav-links button { font-size:.62rem; padding:.35rem .55rem; }
-  .section { padding:5.5rem 1rem 2rem; }
-  .wcard-header { gap:1rem; }
-  .wcard-num { font-size:2rem; }
+/* ─── PHASES ─── */
+.phases-container{max-width:900px;margin:0 auto;padding:0 1.5rem 4rem}
+.phases-intro{
+  text-align:center;margin-bottom:2rem;
+  font-style:italic;color:var(--muted);
+}
+.phase-item{
+  display:flex;gap:1.2rem;margin-bottom:1.2rem;
+  cursor:pointer;
+}
+.phase-num{
+  flex-shrink:0;width:44px;height:44px;border-radius:50%;
+  border:1px solid var(--gold);
+  display:flex;align-items:center;justify-content:center;
+  font-family:'Cinzel',serif;font-size:.85rem;color:var(--gold);
+  transition:all .2s;background:rgba(201,168,76,0.06);
+}
+.phase-item:hover .phase-num,.phase-item.open .phase-num{
+  background:var(--gold);color:var(--navy);
+}
+.phase-content{flex:1}
+.phase-title{
+  font-family:'Cinzel',serif;font-size:.95rem;letter-spacing:.04em;
+  color:var(--cream);margin-bottom:.2rem;
+  padding-top:.55rem;
+}
+.phase-text{
+  font-size:.93rem;color:var(--cream2);
+  max-height:0;overflow:hidden;transition:max-height .35s ease;
+  border-left:2px solid rgba(201,168,76,0.2);padding-left:.8rem;
+}
+.phase-item.open .phase-text{max-height:200px}
+.phase-connector{
+  width:2px;background:linear-gradient(to bottom,rgba(201,168,76,0.3),rgba(201,168,76,0.05));
+  height:20px;margin-left:21px;
+}
+
+/* ─── HEALING ─── */
+.healing-container{max-width:860px;margin:0 auto;padding:0 1.5rem 4rem}
+.step-card{
+  background:rgba(201,168,76,0.05);
+  border:1px solid rgba(201,168,76,0.18);
+  border-radius:var(--radius);padding:1.8rem 2rem;
+  margin-bottom:1.5rem;
+  position:relative;overflow:hidden;
+  transition:border-color .2s;
+}
+.step-card:hover{border-color:rgba(201,168,76,0.35)}
+.step-card::before{
+  content:attr(data-num);
+  position:absolute;right:1.5rem;top:50%;transform:translateY(-50%);
+  font-family:'Cinzel Decorative',serif;font-size:5rem;
+  color:rgba(201,168,76,0.05);font-weight:700;line-height:1;
+  pointer-events:none;
+}
+.step-card h3{
+  font-family:'Cinzel',serif;font-size:1.05rem;color:var(--gold2);
+  letter-spacing:.04em;margin-bottom:.7rem;
+}
+.step-card p{color:var(--cream2);font-size:.97rem;line-height:1.65}
+.accords-grid{
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+  gap:1rem;margin-top:1.5rem;
+}
+.accord-card{
+  background:rgba(201,168,76,0.06);
+  border:1px solid rgba(201,168,76,0.15);
+  border-radius:var(--radius2);padding:1.2rem;
+}
+.accord-card h4{
+  font-family:'Cinzel',serif;font-size:.8rem;text-transform:uppercase;
+  letter-spacing:.08em;color:var(--gold);margin-bottom:.5rem;
+}
+.accord-card p{font-size:.9rem;color:var(--muted);line-height:1.5}
+
+/* ─── PRATIQUE ─── */
+.pratique-container{max-width:860px;margin:0 auto;padding:0 1.5rem 4rem}
+.pratique-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1rem}
+.prat-card{
+  background:rgba(201,168,76,0.05);border:1px solid rgba(201,168,76,0.15);
+  border-radius:var(--radius);padding:1.5rem;
+}
+.prat-card h3{
+  font-family:'Cinzel',serif;font-size:.9rem;letter-spacing:.06em;
+  color:var(--gold2);text-transform:uppercase;margin-bottom:.7rem;
+}
+.prat-card p,.prat-card li{font-size:.93rem;color:var(--cream2);line-height:1.6}
+.prat-card ul{list-style:none;padding:0}
+.prat-card ul li{padding:.25rem 0 .25rem 1.1rem;position:relative}
+.prat-card ul li::before{content:'✦';position:absolute;left:0;font-size:.5rem;color:var(--gold);top:.45rem}
+.illusions-list{margin-top:1.5rem}
+.illusion-item{
+  padding:.8rem 1rem;background:rgba(201,168,76,0.04);
+  border-left:2px solid var(--gold);border-radius:0 var(--radius2) var(--radius2) 0;
+  margin-bottom:.6rem;font-size:.93rem;color:var(--cream2);
+}
+blockquote{
+  border-left:3px solid var(--gold);padding:.8rem 1rem;
+  font-style:italic;color:var(--muted);font-size:1rem;
+  margin:1.5rem 0;background:rgba(201,168,76,0.04);
+  border-radius:0 var(--radius2) var(--radius2) 0;
+}
+
+/* ─── FOOTER ─── */
+footer{
+  text-align:center;padding:2rem;
+  border-top:1px solid rgba(201,168,76,0.12);
+  color:var(--muted);font-size:.85rem;position:relative;z-index:1;
+}
+
+/* ─── RESPONSIVE ─── */
+@media(max-width:600px){
+  .wound-header{grid-template-columns:1fr}
+  .wound-number{display:none}
+  .wound-meta{grid-template-columns:1fr 1fr}
 }
 </style>
 </head>
 <body>
 
-<canvas id="stars-canvas"></canvas>
+<!-- Stars -->
+<div class="stars" id="stars"></div>
 
+<!-- Nav -->
 <nav>
-  <div class="nav-logo">Williams Cadenet © ®</div>
-  <div class="nav-links">
-    <button onclick="showSection('accueil')" class="active" id="btn-accueil">Accueil</button>
-    <button onclick="showSection('blessures')" id="btn-blessures">8 Blessures</button>
-    <button onclick="showSection('phases')" id="btn-phases">13 Phases</button>
-    <button onclick="showSection('guerison')" id="btn-guerison">Guérison</button>
-    <button onclick="showSection('pratique')" id="btn-pratique">Pratique</button>
-  </div>
+  <div class="nav-brand">⬡ Williams Cadenet</div>
+  <button class="nav-btn active" onclick="showSection('accueil',this)">Accueil</button>
+  <button class="nav-btn" onclick="showSection('blessures',this)">8 Blessures</button>
+  <button class="nav-btn" onclick="showSection('phases',this)">13 Phases</button>
+  <button class="nav-btn" onclick="showSection('guerison',this)">Guérison</button>
+  <button class="nav-btn" onclick="showSection('pratique',this)">Pratique</button>
 </nav>
 
-<!-- ══ ACCUEIL ══ -->
-<section class="section active" id="accueil">
+<!-- ═══════════ ACCUEIL ═══════════ -->
+<section id="accueil" class="active">
   <div class="hero">
-    <div class="mandala-wrap">
-      <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
-        <circle cx="100" cy="100" r="95" fill="none" stroke="rgba(201,168,76,0.15)" stroke-width="1"/>
-        <circle cx="100" cy="100" r="70" fill="none" stroke="rgba(201,168,76,0.25)" stroke-width="1"/>
-        <circle cx="100" cy="100" r="45" fill="none" stroke="rgba(201,168,76,0.35)" stroke-width="1"/>
-        <circle cx="100" cy="100" r="20" fill="rgba(201,168,76,0.1)" stroke="rgba(201,168,76,0.6)" stroke-width="1.5"/>
-        <g stroke="rgba(201,168,76,0.3)" stroke-width="1" fill="none">
-          <line x1="100" y1="5" x2="100" y2="195"/>
-          <line x1="5" y1="100" x2="195" y2="100"/>
-          <line x1="32" y1="32" x2="168" y2="168"/>
-          <line x1="168" y1="32" x2="32" y2="168"/>
+    <div class="hero-mandala">
+      <svg class="mandala-svg" viewBox="0 0 160 160" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="80" cy="80" r="75" stroke="rgba(201,168,76,0.15)" stroke-width="1"/>
+        <circle cx="80" cy="80" r="55" stroke="rgba(201,168,76,0.2)" stroke-width="1"/>
+        <circle cx="80" cy="80" r="35" stroke="rgba(201,168,76,0.25)" stroke-width="1"/>
+        <circle cx="80" cy="80" r="15" fill="rgba(201,168,76,0.12)" stroke="rgba(201,168,76,0.4)" stroke-width="1"/>
+        <g stroke="rgba(201,168,76,0.3)" stroke-width="0.8">
+          <line x1="80" y1="5" x2="80" y2="155"/>
+          <line x1="5" y1="80" x2="155" y2="80"/>
+          <line x1="27" y1="27" x2="133" y2="133"/>
+          <line x1="133" y1="27" x2="27" y2="133"/>
         </g>
-        <g fill="rgba(201,168,76,0.55)">
-          <circle cx="100" cy="5" r="3"/><circle cx="100" cy="195" r="3"/>
-          <circle cx="5" cy="100" r="3"/><circle cx="195" cy="100" r="3"/>
-          <circle cx="32" cy="32" r="3"/><circle cx="168" cy="168" r="3"/>
-          <circle cx="168" cy="32" r="3"/><circle cx="32" cy="168" r="3"/>
+        <g fill="rgba(201,168,76,0.5)">
+          <polygon points="80,5 84,20 80,17 76,20" />
+          <polygon points="80,155 84,140 80,143 76,140"/>
+          <polygon points="5,80 20,76 17,80 20,84"/>
+          <polygon points="155,80 140,84 143,80 140,76"/>
+          <polygon points="27,27 39,34 33,33 34,39"/>
+          <polygon points="133,133 121,126 127,127 126,121"/>
+          <polygon points="133,27 126,39 127,33 121,34"/>
+          <polygon points="27,133 34,121 33,127 39,126"/>
         </g>
-        <g stroke="rgba(201,168,76,0.2)" stroke-width=".8" fill="none">
-          <circle cx="100" cy="5" r="12"/><circle cx="100" cy="195" r="12"/>
-          <circle cx="5" cy="100" r="12"/><circle cx="195" cy="100" r="12"/>
-          <circle cx="32" cy="32" r="10"/><circle cx="168" cy="168" r="10"/>
-          <circle cx="168" cy="32" r="10"/><circle cx="32" cy="168" r="10"/>
-        </g>
-        <circle cx="100" cy="100" r="6" fill="rgba(201,168,76,0.8)"/>
+        <circle cx="80" cy="80" r="6" fill="rgba(201,168,76,0.6)"/>
       </svg>
     </div>
     <h1>Les 8 Blessures<br>Émotionnelles</h1>
-    <div class="subtitle">Williams Cadenet © ® — Cilaos, La Réunion</div>
-    <p class="hero-desc">
-      Comprendre les origines de nos blessures intérieures et naviguer vers la guérison.<br>
-      Un chemin de retour à soi, à travers la connaissance de l'âme.
-    </p>
-    <button class="btn-primary" onclick="showSection('blessures')">Explorer les 8 Blessures</button>
+    <p class="hero-sub">Un chemin vers la compréhension, la réparation et la guérison de soi — d'après les enseignements de Williams Cadenet</p>
+    <div class="hero-divider"></div>
+    <div class="hero-cards">
+      <div class="hero-card" onclick="showSection('blessures',document.querySelectorAll('.nav-btn')[1])">
+        <div class="hero-card-icon">🌿</div>
+        <div class="hero-card-title">Les 8 Blessures</div>
+        <div class="hero-card-desc">Rejet, Abandon, Trahison, Humiliation, Injustice, Complaisance, Maltraitance, Séparation</div>
+      </div>
+      <div class="hero-card" onclick="showSection('phases',document.querySelectorAll('.nav-btn')[2])">
+        <div class="hero-card-icon">🌊</div>
+        <div class="hero-card-title">13 Phases du Deuil</div>
+        <div class="hero-card-desc">Le parcours de transformation : du choc initial à la construction d'un nouvel équilibre</div>
+      </div>
+      <div class="hero-card" onclick="showSection('guerison',document.querySelectorAll('.nav-btn')[3])">
+        <div class="hero-card-icon">✨</div>
+        <div class="hero-card-title">Chemin de Guérison</div>
+        <div class="hero-card-desc">4 étapes essentielles, les 5 Accords Toltèques et la voie de la résilience</div>
+      </div>
+      <div class="hero-card" onclick="showSection('pratique',document.querySelectorAll('.nav-btn')[4])">
+        <div class="hero-card-icon">🧘</div>
+        <div class="hero-card-title">Pratique</div>
+        <div class="hero-card-desc">Outils concrets : respiration, loi d'attraction, bienveillance et savoirs fondamentaux</div>
+      </div>
+    </div>
+    <div style="margin-top:3rem;padding:1.5rem;background:rgba(201,168,76,0.05);border:1px solid rgba(201,168,76,0.15);border-radius:var(--radius);max-width:700px;margin-left:auto;margin-right:auto">
+      <p style="font-style:italic;color:var(--muted);font-size:.95rem;text-align:center">
+        « Une blessure émotionnelle, c'est une énergie émotionnelle d'une expérience vécue dans l'enfance, souvent traumatisante, qui s'est cristallisée dans un organe. »<br>
+        <span style="color:var(--gold);font-size:.85rem;font-family:'Cinzel',serif;letter-spacing:.05em">Williams Cadenet — Cilaos, La Réunion</span>
+      </p>
+    </div>
+  </div>
+</section>
 
-    <div class="home-cards">
-      <div class="home-card" onclick="showSection('blessures')">
-        <div class="icon">🜁</div>
-        <h3>8 Blessures</h3>
-        <p>Les origines, les chakras, les archanges et le chemin de résilience pour chaque blessure.</p>
+<!-- ═══════════ 8 BLESSURES ═══════════ -->
+<section id="blessures">
+  <div class="sec-header">
+    <h2>Les 8 Blessures Émotionnelles</h2>
+    <div class="gold-line"></div>
+    <p>Vécues entre la conception et 7 ans, ces blessures causes se réactivent tout au long de la vie pour permettre une prise de conscience et une éventuelle guérison.</p>
+  </div>
+  <div class="wounds-container">
+    <div class="wound-tabs" id="woundTabs"></div>
+    <div id="woundDetail"></div>
+  </div>
+</section>
+
+<!-- ═══════════ 13 PHASES ═══════════ -->
+<section id="phases">
+  <div class="sec-header">
+    <h2>Les 13 Phases du Deuil</h2>
+    <div class="gold-line"></div>
+    <p>Chaque blessure traverse ces étapes. Elles s'entremêlent et se recoupent — non pas en ligne droite, mais en spirale vers un nouvel équilibre.</p>
+  </div>
+  <div class="phases-container">
+    <p class="phases-intro">Cliquez sur chaque phase pour en savoir plus</p>
+    <div id="phasesList"></div>
+  </div>
+</section>
+
+<!-- ═══════════ GUÉRISON ═══════════ -->
+<section id="guerison">
+  <div class="sec-header">
+    <h2>Le Chemin de Guérison</h2>
+    <div class="gold-line"></div>
+    <p>« L'amour pour épée, l'humour pour bouclier. » La voie passe par 4 étapes possibles.</p>
+  </div>
+  <div class="healing-container">
+    <div id="healingSteps"></div>
+    <div style="margin-top:2.5rem">
+      <div class="sec-header" style="padding:1rem 0 1.5rem">
+        <h2 style="font-size:1.3rem">Les 5 Accords Toltèques</h2>
+        <div class="gold-line"></div>
       </div>
-      <div class="home-card" onclick="showSection('phases')">
-        <div class="icon">☽</div>
-        <h3>13 Phases du Deuil</h3>
-        <p>Le chemin complet de transformation, de la résistance à l'intégration profonde.</p>
+      <div class="accords-grid" id="acordsGrid"></div>
+    </div>
+    <div style="margin-top:2.5rem">
+      <div class="sec-header" style="padding:1rem 0 1.5rem">
+        <h2 style="font-size:1.3rem">Quelques éléments supplémentaires de base</h2>
+        <div class="gold-line"></div>
+        <p style="font-style:italic;color:var(--muted)">Petit rappel pour la santé de l'être humain</p>
       </div>
-      <div class="home-card" onclick="showSection('guerison')">
-        <div class="icon">✦</div>
-        <h3>Guérison</h3>
-        <p>Les 4 étapes fondamentales et les 5 Accords Toltèques pour une vie libre.</p>
+      <div class="step-card" data-num="1" style="margin-bottom:1.5rem">
+        <h3>1. Pratique la respiration complète en silence par le nez rythmée</h3>
+        <p style="margin-bottom:1rem">La respiration est le premier outil de réparation. Pratique sans forcer et en douceur, idéalement avec une supervision.</p>
+        <div style="overflow-x:auto">
+          <table style="width:100%;border-collapse:collapse;font-size:.9rem">
+            <thead>
+              <tr style="border-bottom:1px solid rgba(201,168,76,0.3)">
+                <th style="text-align:left;padding:.5rem .7rem;font-family:'Cinzel',serif;font-size:.72rem;letter-spacing:.08em;color:var(--gold);text-transform:uppercase;white-space:nowrap">Répétitions</th>
+                <th style="text-align:center;padding:.5rem .7rem;font-family:'Cinzel',serif;font-size:.72rem;letter-spacing:.08em;color:var(--gold);text-transform:uppercase">Inspire (s)</th>
+                <th style="text-align:center;padding:.5rem .7rem;font-family:'Cinzel',serif;font-size:.72rem;letter-spacing:.08em;color:var(--gold);text-transform:uppercase">Rétention (s)</th>
+                <th style="text-align:center;padding:.5rem .7rem;font-family:'Cinzel',serif;font-size:.72rem;letter-spacing:.08em;color:var(--gold);text-transform:uppercase">Expire (s)</th>
+                <th style="text-align:center;padding:.5rem .7rem;font-family:'Cinzel',serif;font-size:.72rem;letter-spacing:.08em;color:var(--gold);text-transform:uppercase;white-space:nowrap">Par jour</th>
+                <th style="text-align:center;padding:.5rem .7rem;font-family:'Cinzel',serif;font-size:.72rem;letter-spacing:.08em;color:var(--gold);text-transform:uppercase;white-space:nowrap">Durée</th>
+              </tr>
+            </thead>
+            <tbody id="breathTable"></tbody>
+          </table>
+        </div>
+        <div style="margin-top:1rem;padding:.8rem 1rem;background:rgba(201,168,76,0.07);border-left:2px solid var(--gold);border-radius:0 8px 8px 0;font-size:.88rem;color:var(--muted)">
+          <strong style="color:var(--gold2)">Ratio constant :</strong> 1 (inspire) – 4 (rétention) – 2 (expire). Exemple : 4 s · 16 s · 8 s.
+        </div>
       </div>
-      <div class="home-card" onclick="showSection('pratique')">
-        <div class="icon">◈</div>
-        <h3>Pratique</h3>
-        <p>Outils concrets, méditations et clés pour surmonter les 5 illusions du mental.</p>
+      <div class="accords-grid">
+        <div class="accord-card">
+          <h4>2. Remontée énergétique — Centrage au Cœur</h4>
+          <p>Pratique la remontée énergétique, le Centrage au Cœur Ouvert Connecté.</p>
+          <a href="https://youtu.be/IbbGlbbJ-qU" target="_blank" style="display:inline-block;margin-top:.6rem;color:var(--gold);font-family:'Cinzel',serif;font-size:.78rem;letter-spacing:.05em;text-decoration:none;border-bottom:1px solid rgba(201,168,76,0.35)">▶ Voir la vidéo →</a>
+        </div>
+        <div class="accord-card">
+          <h4>3. Boire de l'eau saine</h4>
+          <p>L'eau est le véhicule de la mémoire dans le monde physique. Bois en quantité suffisante selon tes vrais besoins.</p>
+        </div>
+        <div class="accord-card">
+          <h4>4 &amp; 5. Juste nourriture en Gratitude</h4>
+          <p>Dans cette période de grande intoxication alimentaire, choisis la juste nourriture naturelle, consommée avec gratitude.</p>
+        </div>
+        <div class="accord-card">
+          <h4>6. Tisane tiède après chaque repas</h4>
+          <p>Ce geste simple soutient la digestion et aide l'organisme à assimiler les nutriments dans la douceur.</p>
+        </div>
+        <div class="accord-card">
+          <h4>7. Musique et vibrations équilibrantes</h4>
+          <p>Écoute et crée de la musique équilibrante — tout est vibration. La fréquence de ce que tu écoutes influence directement ton équilibre énergétique.</p>
+        </div>
+        <div class="accord-card" style="border-color:rgba(200,60,60,0.35);background:rgba(200,60,60,0.05)">
+          <h4 style="color:#e07070">⚠️ Ce qu'il est sage de refuser</h4>
+          <ul style="list-style:none;padding:0;font-size:.88rem;color:var(--cream2)">
+            <li style="padding:.25rem 0 .25rem 1.1rem;position:relative"><span style="position:absolute;left:0;color:#e07070">✗</span>Aliments industriels contaminés</li>
+            <li style="padding:.25rem 0 .25rem 1.1rem;position:relative"><span style="position:absolute;left:0;color:#e07070">✗</span>Eau contaminée</li>
+            <li style="padding:.25rem 0 .25rem 1.1rem;position:relative"><span style="position:absolute;left:0;color:#e07070">✗</span>Drogues dures : sucre raffiné</li>
+            <li style="padding:.25rem 0 .25rem 1.1rem;position:relative"><span style="position:absolute;left:0;color:#e07070">✗</span>Excès de sel et de gras animal</li>
+          </ul>
+        </div>
+      </div>
+      <div style="margin-top:1.2rem;padding:.9rem 1.2rem;background:rgba(201,168,76,0.05);border:1px solid rgba(201,168,76,0.15);border-radius:8px;font-size:.9rem;color:var(--muted);font-style:italic;text-align:center">
+        Ces conseils de bon sens sont à affiner avec un praticien formé correctement.
       </div>
     </div>
   </div>
 </section>
 
-<!-- ══ 8 BLESSURES ══ -->
-<section class="section" id="blessures">
-  <h2 class="section-title">Les 8 Blessures Émotionnelles</h2>
-  <p class="section-sub">Enseignements de Williams Cadenet © ®</p>
-  <div class="divider"></div>
-
-  <div class="wounds-tabs">
-    <button class="wound-tab active" onclick="showWound(1)">①&nbsp;Rejet</button>
-    <button class="wound-tab" onclick="showWound(2)">②&nbsp;Abandon</button>
-    <button class="wound-tab" onclick="showWound(3)">③&nbsp;Humiliation</button>
-    <button class="wound-tab" onclick="showWound(4)">④&nbsp;Trahison</button>
-    <button class="wound-tab" onclick="showWound(5)">⑤&nbsp;Injustice</button>
-    <button class="wound-tab" onclick="showWound(6)">⑥&nbsp;Exclusion</button>
-    <button class="wound-tab" onclick="showWound(7)">⑦&nbsp;Non-amour</button>
-    <button class="wound-tab" onclick="showWound(8)">⑧&nbsp;Séparation</button>
+<!-- ═══════════ PRATIQUE ═══════════ -->
+<section id="pratique">
+  <div class="sec-header">
+    <h2>Savoirs et Pratique</h2>
+    <div class="gold-line"></div>
+    <p>Les outils essentiels pour avancer sur le chemin de la connaissance de soi et de la réparation.</p>
   </div>
-
-  <!-- Blessure 1 -->
-  <div class="wound-card active" id="wound-1">
-    <div class="wcard" style="--accent-color:#e07070;">
-      <div class="wcard-header">
-        <div class="wcard-num">1</div>
-        <div class="wcard-title">
-          <h2>Blessure du Rejet</h2>
-          <div class="cause">Cause : Sentiment de ne pas avoir sa place, de ne pas mériter d'exister</div>
-        </div>
+  <div class="pratique-container">
+    <div class="pratique-grid" id="pratiqueGrid"></div>
+    <div style="margin-top:2rem">
+      <div class="sec-header" style="padding:1rem 0 1.5rem">
+        <h2 style="font-size:1.3rem">Les 5 Illusions à Dépasser</h2>
+        <div class="gold-line"></div>
       </div>
-      <div class="wcard-meta">
-        <div class="meta-badge">🔴 <span class="label">Chakra :</span> Racine (1er)</div>
-        <div class="meta-badge">👼 <span class="label">Archange :</span> Michaël</div>
-        <div class="meta-badge">🎨 <span class="label">Couleur :</span> Rouge</div>
-        <div class="meta-badge">🫀 <span class="label">Organe :</span> Surrénales</div>
-      </div>
-      <div class="wcard-grid">
-        <div class="wcard-block">
-          <h4>Signes d'identification</h4>
-          <ul>
-            <li>Sentiment d'être de trop, invisible</li>
-            <li>Peur profonde de déranger</li>
-            <li>Tendance à s'effacer, à disparaître</li>
-            <li>Difficulté à se sentir légitime</li>
-            <li>Masque du Fuyant</li>
-          </ul>
-        </div>
-        <div class="wcard-block">
-          <h4>Chemin de résilience</h4>
-          <ul>
-            <li>Reconnaître sa valeur intrinsèque</li>
-            <li>Ancrage dans le corps et la terre</li>
-            <li>Affirmer sa présence au monde</li>
-            <li>Travailler avec l'archange Michaël</li>
-            <li>Pratiquer l'auto-compassion</li>
-          </ul>
-        </div>
-      </div>
-      <div class="question-block"><p>« En quelles situations ai-je l'impression de ne pas avoir le droit d'exister ou de prendre de la place ? »</p></div>
+      <div class="illusions-list" id="illusionsList"></div>
     </div>
-  </div>
-
-  <!-- Blessure 2 -->
-  <div class="wound-card" id="wound-2">
-    <div class="wcard" style="--accent-color:#e8a050;">
-      <div class="wcard-header">
-        <div class="wcard-num">2</div>
-        <div class="wcard-title">
-          <h2>Blessure de l'Abandon</h2>
-          <div class="cause">Cause : Peur de se retrouver seul, d'être quitté ou non soutenu</div>
-        </div>
-      </div>
-      <div class="wcard-meta">
-        <div class="meta-badge">🟠 <span class="label">Chakra :</span> Sacré (2e)</div>
-        <div class="meta-badge">👼 <span class="label">Archange :</span> Gabriel</div>
-        <div class="meta-badge">🎨 <span class="label">Couleur :</span> Orange</div>
-        <div class="meta-badge">🫀 <span class="label">Organe :</span> Reins</div>
-      </div>
-      <div class="wcard-grid">
-        <div class="wcard-block">
-          <h4>Signes d'identification</h4>
-          <ul>
-            <li>Dépendance affective prononcée</li>
-            <li>Peur intense de la solitude</li>
-            <li>Tendance à "coller" à l'autre</li>
-            <li>Cherche constamment approbation</li>
-            <li>Masque du Dépendant</li>
-          </ul>
-        </div>
-        <div class="wcard-block">
-          <h4>Chemin de résilience</h4>
-          <ul>
-            <li>Développer la sécurité intérieure</li>
-            <li>Apprendre la solitude choisie</li>
-            <li>Cultiver son monde intérieur</li>
-            <li>Connexion à l'archange Gabriel</li>
-            <li>Travailler la créativité</li>
-          </ul>
-        </div>
-      </div>
-      <div class="question-block"><p>« Comment est-ce que je gère la solitude ? Est-ce que je me sens capable d'exister sans l'autre ? »</p></div>
-    </div>
-  </div>
-
-  <!-- Blessure 3 -->
-  <div class="wound-card" id="wound-3">
-    <div class="wcard" style="--accent-color:#f0d060;">
-      <div class="wcard-header">
-        <div class="wcard-num">3</div>
-        <div class="wcard-title">
-          <h2>Blessure de l'Humiliation</h2>
-          <div class="cause">Cause : Honte de soi, de son corps, de ses désirs ou besoins</div>
-        </div>
-      </div>
-      <div class="wcard-meta">
-        <div class="meta-badge">🟡 <span class="label">Chakra :</span> Plexus (3e)</div>
-        <div class="meta-badge">👼 <span class="label">Archange :</span> Uriel</div>
-        <div class="meta-badge">🎨 <span class="label">Couleur :</span> Jaune</div>
-        <div class="meta-badge">🫀 <span class="label">Organe :</span> Foie</div>
-      </div>
-      <div class="wcard-grid">
-        <div class="wcard-block">
-          <h4>Signes d'identification</h4>
-          <ul>
-            <li>Honte chronique de soi</li>
-            <li>Se rabaisse avant que les autres le fassent</li>
-            <li>Sacrifie ses besoins pour les autres</li>
-            <li>Peur du ridicule</li>
-            <li>Masque du Masoïste</li>
-          </ul>
-        </div>
-        <div class="wcard-block">
-          <h4>Chemin de résilience</h4>
-          <ul>
-            <li>Restaurer l'estime de soi</li>
-            <li>Honorer ses propres besoins</li>
-            <li>Affirmer sa dignité naturelle</li>
-            <li>Travail avec Uriel</li>
-            <li>Libérer la honte corporelle</li>
-          </ul>
-        </div>
-      </div>
-      <div class="question-block"><p>« Dans quels domaines ai-je honte de moi-même ou de mes désirs ? Qu'est-ce que j'ai appris à cacher ? »</p></div>
-    </div>
-  </div>
-
-  <!-- Blessure 4 -->
-  <div class="wound-card" id="wound-4">
-    <div class="wcard" style="--accent-color:#5ec47a;">
-      <div class="wcard-header">
-        <div class="wcard-num">4</div>
-        <div class="wcard-title">
-          <h2>Blessure de la Trahison</h2>
-          <div class="cause">Cause : Promesses brisées, confiance déçue, manipulation</div>
-        </div>
-      </div>
-      <div class="wcard-meta">
-        <div class="meta-badge">💚 <span class="label">Chakra :</span> Cœur (4e)</div>
-        <div class="meta-badge">👼 <span class="label">Archange :</span> Raphaël</div>
-        <div class="meta-badge">🎨 <span class="label">Couleur :</span> Vert</div>
-        <div class="meta-badge">🫀 <span class="label">Organe :</span> Cœur</div>
-      </div>
-      <div class="wcard-grid">
-        <div class="wcard-block">
-          <h4>Signes d'identification</h4>
-          <ul>
-            <li>Méfiance envers les autres</li>
-            <li>Contrôle excessif des situations</li>
-            <li>Difficulté à déléguer</li>
-            <li>Jalousie et possessivité</li>
-            <li>Masque du Contrôlant</li>
-          </ul>
-        </div>
-        <div class="wcard-block">
-          <h4>Chemin de résilience</h4>
-          <ul>
-            <li>Apprendre à faire confiance</li>
-            <li>Lâcher le contrôle</li>
-            <li>Pardonner sans oublier</li>
-            <li>Connexion à Raphaël</li>
-            <li>Ouvrir le chakra du cœur</li>
-          </ul>
-        </div>
-      </div>
-      <div class="question-block"><p>« Où est-ce que je cherche à tout contrôler ? Qu'est-ce qui m'empêche de faire confiance à la vie ? »</p></div>
-    </div>
-  </div>
-
-  <!-- Blessure 5 -->
-  <div class="wound-card" id="wound-5">
-    <div class="wcard" style="--accent-color:#60b8e0;">
-      <div class="wcard-header">
-        <div class="wcard-num">5</div>
-        <div class="wcard-title">
-          <h2>Blessure de l'Injustice</h2>
-          <div class="cause">Cause : Manque de reconnaissance, traitement inégal, rigidité parentale</div>
-        </div>
-      </div>
-      <div class="wcard-meta">
-        <div class="meta-badge">💙 <span class="label">Chakra :</span> Gorge (5e)</div>
-        <div class="meta-badge">👼 <span class="label">Archange :</span> Haniel</div>
-        <div class="meta-badge">🎨 <span class="label">Couleur :</span> Bleu</div>
-        <div class="meta-badge">🫀 <span class="label">Organe :</span> Thyroïde</div>
-      </div>
-      <div class="wcard-grid">
-        <div class="wcard-block">
-          <h4>Signes d'identification</h4>
-          <ul>
-            <li>Exigence envers soi et les autres</li>
-            <li>Perfectionnisme marqué</li>
-            <li>Colère face à l'injustice</li>
-            <li>Difficulté à exprimer la douceur</li>
-            <li>Masque du Rigide</li>
-          </ul>
-        </div>
-        <div class="wcard-block">
-          <h4>Chemin de résilience</h4>
-          <ul>
-            <li>S'autoriser l'imperfection</li>
-            <li>Exprimer ses émotions avec douceur</li>
-            <li>Lâcher le besoin de justice absolue</li>
-            <li>Travail avec Haniel</li>
-            <li>Cultiver la bienveillance</li>
-          </ul>
-        </div>
-      </div>
-      <div class="question-block"><p>« Dans quels domaines est-ce que j'exige la perfection de moi-même ? Que se passerait-il si je me permettais d'être imparfait·e ? »</p></div>
-    </div>
-  </div>
-
-  <!-- Blessure 6 -->
-  <div class="wound-card" id="wound-6">
-    <div class="wcard" style="--accent-color:#9b7ec8;">
-      <div class="wcard-header">
-        <div class="wcard-num">6</div>
-        <div class="wcard-title">
-          <h2>Blessure de l'Exclusion</h2>
-          <div class="cause">Cause : Sentiment d'être différent, marginal, de ne pas appartenir</div>
-        </div>
-      </div>
-      <div class="wcard-meta">
-        <div class="meta-badge">💜 <span class="label">Chakra :</span> Troisième Œil (6e)</div>
-        <div class="meta-badge">👼 <span class="label">Archange :</span> Raziel</div>
-        <div class="meta-badge">🎨 <span class="label">Couleur :</span> Violet</div>
-        <div class="meta-badge">🫀 <span class="label">Organe :</span> Cerveau</div>
-      </div>
-      <div class="wcard-grid">
-        <div class="wcard-block">
-          <h4>Signes d'identification</h4>
-          <ul>
-            <li>Sentiment d'être à part</li>
-            <li>Solitude même entouré</li>
-            <li>Sensibilité extrême</li>
-            <li>Quête de sens et d'appartenance</li>
-            <li>Masque du Marginal</li>
-          </ul>
-        </div>
-        <div class="wcard-block">
-          <h4>Chemin de résilience</h4>
-          <ul>
-            <li>Transformer la différence en don</li>
-            <li>Trouver sa tribu authentique</li>
-            <li>Embrasser sa singularité</li>
-            <li>Connexion à Raziel</li>
-            <li>Développer la vision intérieure</li>
-          </ul>
-        </div>
-      </div>
-      <div class="question-block"><p>« En quoi ma différence est-elle en réalité un don unique ? Comment puis-je la célébrer plutôt que la cacher ? »</p></div>
-    </div>
-  </div>
-
-  <!-- Blessure 7 -->
-  <div class="wound-card" id="wound-7">
-    <div class="wcard" style="--accent-color:#c9a84c;">
-      <div class="wcard-header">
-        <div class="wcard-num">7</div>
-        <div class="wcard-title">
-          <h2>Blessure du Non-Amour</h2>
-          <div class="cause">Cause : Manque d'amour inconditionnel, sentiment de n'être aimé que sous conditions</div>
-        </div>
-      </div>
-      <div class="wcard-meta">
-        <div class="meta-badge">🤍 <span class="label">Chakra :</span> Couronne (7e)</div>
-        <div class="meta-badge">👼 <span class="label">Archange :</span> Jophiel</div>
-        <div class="meta-badge">🎨 <span class="label">Couleur :</span> Blanc/Or</div>
-        <div class="meta-badge">🫀 <span class="label">Organe :</span> Pinéale</div>
-      </div>
-      <div class="wcard-grid">
-        <div class="wcard-block">
-          <h4>Signes d'identification</h4>
-          <ul>
-            <li>Se sent fondamentalement non aimable</li>
-            <li>Donne sans jamais recevoir</li>
-            <li>Cherche l'amour à l'extérieur</li>
-            <li>Auto-sabotage dans les relations</li>
-            <li>Masque du Séducteur</li>
-          </ul>
-        </div>
-        <div class="wcard-block">
-          <h4>Chemin de résilience</h4>
-          <ul>
-            <li>Cultiver l'amour de soi véritable</li>
-            <li>Recevoir avec grâce</li>
-            <li>Connexion au Divin en soi</li>
-            <li>Travail avec Jophiel</li>
-            <li>Pratiques de beauté intérieure</li>
-          </ul>
-        </div>
-      </div>
-      <div class="question-block"><p>« Sous quelles conditions ai-je appris à mériter l'amour ? Suis-je capable de m'aimer inconditionnellement ? »</p></div>
-    </div>
-  </div>
-
-  <!-- Blessure 8 -->
-  <div class="wound-card" id="wound-8">
-    <div class="wcard" style="--accent-color:#a0c8e8;">
-      <div class="wcard-header">
-        <div class="wcard-num">8</div>
-        <div class="wcard-title">
-          <h2>Blessure de Séparation — Paradis Perdu</h2>
-          <div class="cause">Cause : Sentiment d'une rupture originelle avec le Divin, la Source</div>
-        </div>
-      </div>
-      <div class="wcard-meta">
-        <div class="meta-badge">✨ <span class="label">Chakra :</span> Éthérique (8e)</div>
-        <div class="meta-badge">👼 <span class="label">Archange :</span> Métatron</div>
-        <div class="meta-badge">🎨 <span class="label">Couleur :</span> Blanc pur / Argenté</div>
-        <div class="meta-badge">🫀 <span class="label">Organe :</span> Corps éthérique</div>
-      </div>
-      <div class="wcard-grid">
-        <div class="wcard-block">
-          <h4>Signes d'identification</h4>
-          <ul>
-            <li>Nostalgie inexplicable et profonde</li>
-            <li>Sentiment d'exil intérieur</li>
-            <li>Quête spirituelle intense</li>
-            <li>Difficulté à se sentir "chez soi"</li>
-            <li>Sentiment d'incomplétude</li>
-          </ul>
-        </div>
-        <div class="wcard-block">
-          <h4>Chemin de résilience</h4>
-          <ul>
-            <li>Reconnexion à la Source intérieure</li>
-            <li>Méditation et pratiques spirituelles</li>
-            <li>Travail avec Métatron</li>
-            <li>Accepter l'incarnation comme don</li>
-            <li>Intégrer ciel et terre en soi</li>
-          </ul>
-        </div>
-      </div>
-      <div class="origine-block">
-        <h4>✦ Origine : La Matrice Artificielle et le Retour au Divin</h4>
-        <p>Cette huitième blessure est unique : elle ne provient pas d'une relation humaine spécifique, mais d'une rupture cosmique. Lors de la descente dans l'incarnation, l'âme traverse ce que les enseignements de Williams Cadenet © ® nomment la <em>matrice artificielle</em> — un voile d'oubli qui coupe l'être de sa mémoire divine originelle.</p>
-        <p>Cette matrice, construite de croyances collectives, de peurs ancestrales et de conditionnements systémiques, crée l'illusion de la séparation : séparation d'avec soi, d'avec les autres, et d'avec le Divin.</p>
-        <p>Le chemin de guérison passe par la <strong>reconnexion consciente</strong> : se souvenir que nous sommes des êtres divins en expérience humaine. L'archange Métatron accompagne cette traversée du voile, guidant l'âme vers sa réintégration lumineuse dans le corps et dans la matière.</p>
-      </div>
-      <div class="question-block"><p>« Quel serait mon rapport au monde si je savais profondément que je ne suis jamais séparé·e du Divin ? »</p></div>
-    </div>
-  </div>
-</section>
-
-<!-- ══ 13 PHASES ══ -->
-<section class="section" id="phases">
-  <h2 class="section-title">Les 13 Phases du Deuil</h2>
-  <p class="section-sub">Le chemin de transformation intérieure — Williams Cadenet © ®</p>
-  <div class="divider"></div>
-
-  <div class="phases-list" id="phases-list"></div>
-</section>
-
-<!-- ══ GUÉRISON ══ -->
-<section class="section" id="guerison">
-  <h2 class="section-title">Le Chemin de Guérison</h2>
-  <p class="section-sub">Étapes fondamentales — Williams Cadenet © ®</p>
-  <div class="divider"></div>
-
-  <div class="healing-steps">
-    <div class="healing-step">
-      <div class="step-num">1</div>
-      <h3>Prise de conscience</h3>
-      <p>Identifier et nommer la blessure avec bienveillance, sans jugement.</p>
-    </div>
-    <div class="healing-step">
-      <div class="step-num">2</div>
-      <h3>Ressentir pleinement</h3>
-      <p>Permettre aux émotions bloquées de s'exprimer et de traverser le corps.</p>
-    </div>
-    <div class="healing-step">
-      <div class="step-num">3</div>
-      <h3>Comprendre l'origine</h3>
-      <p>Remonter à la source de la blessure pour en libérer la charge.</p>
-    </div>
-    <div class="healing-step">
-      <div class="step-num">4</div>
-      <h3>Intégrer et transformer</h3>
-      <p>Transformer la blessure en sagesse et en force vive.</p>
-    </div>
-  </div>
-
-  <div class="accords-title">✦ Les 5 Accords Toltèques</div>
-  <div class="accords-list">
-    <div class="accord-item">
-      <div class="accord-num">1</div>
-      <div class="accord-content">
-        <h4>Que votre parole soit impeccable</h4>
-        <p>Parlez avec intégrité. Ne dites que ce que vous pensez vraiment. Évitez d'utiliser la parole contre vous-même ou pour médire des autres.</p>
-      </div>
-    </div>
-    <div class="accord-item">
-      <div class="accord-num">2</div>
-      <div class="accord-content">
-        <h4>N'en faites jamais une affaire personnelle</h4>
-        <p>Ce que les autres disent ou font n'est qu'une projection de leur propre réalité. Quand vous êtes immunisé contre ça, vous n'êtes plus victimes.</p>
-      </div>
-    </div>
-    <div class="accord-item">
-      <div class="accord-num">3</div>
-      <div class="accord-content">
-        <h4>Ne faites pas de suppositions</h4>
-        <p>Ayez le courage de poser des questions et d'exprimer vos vrais désirs. Communiquez clairement pour éviter malentendus et drames.</p>
-      </div>
-    </div>
-    <div class="accord-item">
-      <div class="accord-num">4</div>
-      <div class="accord-content">
-        <h4>Faites toujours de votre mieux</h4>
-        <p>Votre mieux change d'un moment à l'autre. Quoi qu'il arrive, faites de votre mieux — vous éviterez l'auto-jugement et les regrets.</p>
-      </div>
-    </div>
-    <div class="accord-item">
-      <div class="accord-num">5</div>
-      <div class="accord-content">
-        <h4>Soyez sceptique mais apprenez à écouter</h4>
-        <p>Ne vous croyez pas vous-même ni les autres aveuglément. Utilisez le pouvoir du doute pour remettre en question et trouver la vérité.</p>
-      </div>
-    </div>
-  </div>
-
-  <!-- Section Santé -->
-  <div class="sante-section">
-    <div class="sante-title">✦ Hygiène de vie & Soutien du Corps</div>
-    <div class="sante-sub">Le corps est le temple de l'âme — prendre soin de lui soutient la guérison intérieure</div>
-
-    <h3 style="font-family:'Cinzel',serif;color:var(--gold);font-size:.88rem;letter-spacing:.08em;text-align:center;margin-bottom:1rem;text-transform:uppercase;">Respiration Rythmée — Progression sur 7 Paliers (Ratio 1–4–2)</h3>
-    <table class="breathing-table">
-      <thead>
-        <tr><th>Palier</th><th>Répétitions</th><th>Inspiration</th><th>Rétention</th><th>Expiration</th></tr>
-      </thead>
-      <tbody>
-        <tr><td>1</td><td>20×</td><td>4 s</td><td>16 s</td><td>8 s</td></tr>
-        <tr><td>2</td><td>20×</td><td>5 s</td><td>20 s</td><td>10 s</td></tr>
-        <tr><td>3</td><td>20×</td><td>6 s</td><td>24 s</td><td>12 s</td></tr>
-        <tr><td>4</td><td>20×</td><td>7 s</td><td>28 s</td><td>14 s</td></tr>
-        <tr><td>5</td><td>20×</td><td>8 s</td><td>32 s</td><td>16 s</td></tr>
-        <tr><td>6</td><td>20×</td><td>12 s</td><td>48 s</td><td>24 s</td></tr>
-        <tr><td>7</td><td>20×</td><td>16 s</td><td>64 s</td><td>32 s</td></tr>
-      </tbody>
-    </table>
-    <p style="text-align:center;font-size:.82rem;color:var(--text-dim);font-style:italic;margin-bottom:1.5rem;">Progresser d'un palier à l'autre avec douceur, selon votre rythme naturel.</p>
-
-    <a class="yt-link" href="https://www.youtube.com/watch?v=exemple" target="_blank">
-      <div class="yt-icon">
-        <svg width="18" height="14" viewBox="0 0 18 14" fill="white"><path d="M17.6 2.2C17.4 1.4 16.7.8 15.9.6 14.5.3 9 .3 9 .3S3.5.3 2.1.6C1.3.8.6 1.4.4 2.2.1 3.6.1 6.8.1 6.8s0 3.2.3 4.6c.2.8.9 1.4 1.7 1.6C3.5 13.3 9 13.3 9 13.3s5.5 0 6.9-.3c.8-.2 1.5-.8 1.7-1.6.3-1.4.3-4.6.3-4.6S17.9 3.6 17.6 2.2zM7.2 9.7V3.9l4.6 2.9-4.6 2.9z"/></svg>
-      </div>
-      <div class="yt-text">
-        <strong>Remontée Énergétique — Centrage au Cœur</strong>
-        <span>Méditation guidée par Williams Cadenet © ®</span>
-      </div>
-    </a>
-
-    <div class="alim-grid">
-      <div class="alim-card">
-        <div class="emoji">💧</div>
-        <h4>Eau saine</h4>
-        <p>Eau de source ou filtrée, bue avec gratitude et intention.</p>
-      </div>
-      <div class="alim-card">
-        <div class="emoji">🌿</div>
-        <h4>Nourriture naturelle</h4>
-        <p>Aliments entiers, peu transformés, consommés avec conscience.</p>
-      </div>
-      <div class="alim-card">
-        <div class="emoji">🍵</div>
-        <h4>Tisane après repas</h4>
-        <p>Infusions douces (camomille, mélisse) pour soutenir la digestion.</p>
-      </div>
-      <div class="alim-card">
-        <div class="emoji">🎵</div>
-        <h4>Musique équilibrante</h4>
-        <p>Sons 432 Hz ou binauraux pour harmoniser le champ vibratoire.</p>
-      </div>
-    </div>
-
-    <div class="alim-warning">
-      <h4>⚠️ À éviter pour préserver l'équilibre énergétique</h4>
-      <ul>
-        <li>Aliments ultra-transformés et additifs industriels</li>
-        <li>Eau du robinet non filtrée (chlore, fluorure)</li>
-        <li>Sucre raffiné en excès</li>
-        <li>Excès de sel et de graisses animales saturées</li>
-        <li>Substances psychoactives perturbant les chakras</li>
-        <li>Alcool en excès — abaisse considérablement le taux vibratoire</li>
-      </ul>
-    </div>
-    <p class="sante-note">Ces conseils de bon sens sont à affiner avec un praticien formé correctement.</p>
-  </div>
-</section>
-
-<!-- ══ PRATIQUE ══ -->
-<section class="section" id="pratique">
-  <h2 class="section-title">Outils de Pratique</h2>
-  <p class="section-sub">Williams Cadenet © ® — Clés pour le quotidien</p>
-  <div class="divider"></div>
-
-  <div class="pratique-grid">
-    <div class="pratique-card">
-      <div class="picon">🌬️</div>
-      <h3>Respiration Consciente</h3>
-      <p>La respiration est la première porte vers le corps et le moment présent. Pratiquez quotidiennement les cycles rhythmés selon votre niveau.</p>
-    </div>
-    <div class="pratique-card">
-      <div class="picon">📔</div>
-      <h3>Journal des Blessures</h3>
-      <p>Chaque soir, notez les moments où une blessure s'est activée, sans jugement. Identifiez le déclencheur, l'émotion, la pensée automatique.</p>
-    </div>
-    <div class="pratique-card">
-      <div class="picon">🕯️</div>
-      <h3>Méditation des Archanges</h3>
-      <p>Invoquez l'archange associé à votre blessure principale. Restez 20 minutes en présence, en demandant guidance et soutien.</p>
-    </div>
-    <div class="pratique-card">
-      <div class="picon">🌿</div>
-      <h3>Ancrage dans la Nature</h3>
-      <p>Marchez pieds nus sur la terre, observez un arbre, écoutez l'eau. La nature guérit ce que les mots ne peuvent atteindre.</p>
-    </div>
-    <div class="pratique-card">
-      <div class="picon">🤲</div>
-      <h3>Pratique du Pardon</h3>
-      <p>Le pardon n'est pas pour l'autre — c'est votre libération. Utilisez la pratique Ho'oponopono ou l'écriture libératrice pour dissoudre les charges.</p>
-    </div>
-    <div class="pratique-card">
-      <div class="picon">✦</div>
-      <h3>Affirmations Vibratoires</h3>
-      <p>Choisissez une affirmation liée à votre blessure et répétez-la 108 fois matin et soir, en y mettant toute votre intention et conviction.</p>
-    </div>
-  </div>
-
-  <div class="illusions-title">✦ Les 5 Illusions à Transcender</div>
-  <div class="illusions-list">
-    <div class="illusion-item">
-      <span class="ill-num">I</span>
-      <p><strong>L'illusion de la séparation</strong> — Nous ne sommes jamais vraiment séparés les uns des autres ni du Divin.</p>
-    </div>
-    <div class="illusion-item">
-      <span class="ill-num">II</span>
-      <p><strong>L'illusion du manque</strong> — Tout ce dont nous avons besoin est déjà en nous et disponible dans l'Univers.</p>
-    </div>
-    <div class="illusion-item">
-      <span class="ill-num">III</span>
-      <p><strong>L'illusion du temps</strong> — Le passé et le futur sont des constructions mentales. Seul le moment présent est réel.</p>
-    </div>
-    <div class="illusion-item">
-      <span class="ill-num">IV</span>
-      <p><strong>L'illusion du contrôle</strong> — Vouloir tout maîtriser épuise l'âme. Lâcher prise ouvre la voie aux miracles.</p>
-    </div>
-    <div class="illusion-item">
-      <span class="ill-num">V</span>
-      <p><strong>L'illusion de l'identité figée</strong> — Nous ne sommes pas nos blessures, nos masques ou nos rôles sociaux. Nous sommes une conscience en éveil.</p>
+    <blockquote>
+      « Aucun enseignant ne peut vous apprendre à être ce que vous êtes déjà.<br>
+      Il est juste possible de vous montrer ce qui vous empêche de vivre ce que vous êtes réellement. »
+    </blockquote>
+    <div style="text-align:center;margin-top:2rem;padding:1.5rem;background:rgba(201,168,76,0.05);border:1px solid rgba(201,168,76,0.15);border-radius:var(--radius)">
+      <p style="font-family:'Cinzel',serif;font-size:.85rem;letter-spacing:.08em;color:var(--gold);margin-bottom:.5rem">AFFIRMATION QUOTIDIENNE</p>
+      <p style="font-style:italic;font-size:1.1rem;color:var(--cream2)">« Tous les jours à tous points de vue sur tous les plans je vais de mieux en mieux. »</p>
+      <p style="color:var(--muted);font-size:.85rem;margin-top:.4rem">— Émile Coué</p>
     </div>
   </div>
 </section>
 
 <footer>
-  <p>© 2024–2026 <strong>Williams Cadenet © ®</strong> — Cilaos, La Réunion</p>
-  <p style="margin-top:.4rem;font-size:.78rem;">Tous droits réservés. Enseignements spirituels à titre informatif, non substituts à un accompagnement professionnel.</p>
+  <p style="color:var(--gold);font-family:'Cinzel',serif;font-size:.75rem;letter-spacing:.1em;margin-bottom:.4rem">WILLIAMS CADENET</p>
+  <p>14 rue de la Mare à Joncs, 97413 Cilaos, La Réunion · williamspei@hotmail.fr</p>
+  <p style="margin-top:.4rem">Williams Cadenet ©® · Tous droits réservés · Sans préjudice</p>
 </footer>
 
 <script>
-// ── ÉTOILES ──
-(function(){
-  const c = document.getElementById('stars-canvas');
-  const ctx = c.getContext('2d');
-  let stars = [];
-  function resize(){ c.width=innerWidth; c.height=innerHeight; init(); }
-  function init(){
-    stars = [];
-    const n = Math.floor((innerWidth*innerHeight)/3000);
-    for(let i=0;i<n;i++) stars.push({
-      x:Math.random()*c.width, y:Math.random()*c.height,
-      r:Math.random()*1.4+.2, o:Math.random(), s:Math.random()*.004+.001, d:1
-    });
+// ─── DATA ───────────────────────────────────────────────────────────────────
+const wounds = [
+  {
+    num:1, name:"Rejet", color:"#d4af37", chakra:"Chakra 1 — Racine",
+    archange:"Sariel — Droiture de Dieu", couleur:"Jaune",
+    croyance:"Je n'ai pas le droit d'exister",
+    masque:"Le Fuyant · Le Perfectionniste · Le Juge",
+    apparition:"De la conception à 7 ans (rejet du parent de même sexe)",
+    organe:"Glandes sexuelles / Gonades",
+    identification:[
+      "Fuite de l'investissement et de l'attachement",
+      "Dévalorisation individuelle, ne se reconnaît pas le droit d'exister",
+      "Évite la confrontation et les risques de rejet",
+      "Se rejette soi-même si choisi comme ami(e) ou conjoint(e)",
+      "Perfectionnisme comme bouclier",
+    ],
+    resilience:[
+      "Se pardonner et pardonner aux autres leur attitude de rejet",
+      "Cesser de fuir et faire face à la peur du rejet",
+      "Accroître la valorisation individuelle",
+      "S'exprimer pour valoriser la vie dans les polarités Yin et Yang",
+      "Activer une sexualité sacrée épanouie",
+    ],
+    question:"As-tu besoin de la validation de l'autre pour exister ?"
+  },
+  {
+    num:2, name:"Abandon", color:"#5cba8a", chakra:"Chakra 3 — Plexus Solaire",
+    archange:"Raphaël — Dieu qui guérit", couleur:"Vert émeraude",
+    croyance:"J'ai besoin des autres pour exister",
+    masque:"Le Sauveur · Le Thérapeute · L'Accompagnant",
+    apparition:"Entre la naissance et 3 ans (parent du sexe opposé)",
+    organe:"Thymus et surrénale",
+    identification:[
+      "Cherche sans cesse l'aide et l'attention des autres",
+      "Dramatise chaque problème, peur de la solitude",
+      "Évite ou retarde les séparations affectives ou professionnelles",
+      "En vouloir aux autres de le laisser tomber",
+      "Hystérie, conflit intérieur, crises émotionnelles intenses",
+    ],
+    resilience:[
+      "Pardonner aux autres et à soi-même le fait d'abandonner",
+      "Se donner le droit d'être abandonné et d'abandonner",
+      "Éviter de chercher l'attention des autres, être autonome",
+      "Se sentir bien, en étant seul (seul ≠ isoler)",
+      "Pardonner à ses parts et leur donner la confiance en Soi",
+    ],
+    question:"As-tu besoin du soutien extérieur pour vivre et accomplir tes objectifs ?"
+  },
+  {
+    num:3, name:"Trahison", color:"#8a6bcc", chakra:"Chakra 6 — Troisième œil",
+    archange:"Gabriel — Force de Dieu", couleur:"Violet",
+    croyance:"Je ne peux faire confiance aux autres",
+    masque:"Le Bourreau · Le Dominant · Le Contrôlant",
+    apparition:"Souvent avant 3 ans (lié à la blessure d'abandon)",
+    organe:"Thyroïde",
+    identification:[
+      "Se protège pour éviter de montrer ses faiblesses",
+      "Hyperactivité, impatience, orgueil, tient à sa réputation",
+      "Tout acte de lâcheté vécu comme une trahison",
+      "Hyper-contrôle : analyse perpétuelle pour éviter d'être trahi",
+      "Expression lunatique : câlin puis terrible colère pour un incident minime",
+    ],
+    resilience:[
+      "Prendre conscience de sa blessure et l'accepter",
+      "Abandonner le contrôle et la domination, respirer amplement",
+      "Apprendre à saisir et lâcher prise dans la respiration",
+      "S'abstenir de démontrer sa force pour se rassurer",
+      "Les 13 phases du Deuil dans le chemin de réparation",
+    ],
+    question:"Laisserions-nous une peur diriger nos vies ?"
+  },
+  {
+    num:4, name:"Humiliation", color:"#c0392b", chakra:"Chakra 2 — Sacré",
+    archange:"Raguel — Ami de Dieu", couleur:"Rouge",
+    croyance:"Je suis indigne",
+    masque:"La Victime · Le Masochiste",
+    apparition:"Vers 8 mois (comparaison, dévalorisation, moqueries du physique)",
+    organe:"Glande surrénale (au-dessus des reins)",
+    identification:[
+      "Recherche la douleur et l'humiliation de façon inconsciente",
+      "Se punit avant que quelqu'un d'autre ne le fasse",
+      "Cherche à être responsable des autres, se crée des contraintes",
+      "Rabaisse les autres en leur faisant sentir qu'ils ne peuvent réussir seuls",
+      "Hypersensibilité, culpabilité, se juge soi-même",
+    ],
+    resilience:[
+      "Reconnaître la honte de soi-même sans se voiler la face",
+      "Prendre en compte ses propres besoins vitaux en premier",
+      "Se rendre compte à quel point on se rabaisse injustement",
+      "Pardonner aux autres et à soi-même pour rétablir la Confiance",
+      "Pardonner à ses parts et leur donner l'Amour déjà en Soi",
+    ],
+    question:"As-tu vraiment besoin de plaire pour vivre ?"
+  },
+  {
+    num:5, name:"Injustice", color:"#e67e22", chakra:"Chakra 4 — Cœur",
+    archange:"Uriel — Feu de Dieu", couleur:"Orange",
+    croyance:"Je dois être parfait pour être aimé",
+    masque:"Le Juge · Le Rigide",
+    apparition:"Entre 4 et 6 ans (lié au rejet vécu comme injustice)",
+    organe:"Pancréas",
+    identification:[
+      "Se coupe de ses ressentis et émotions pour s'épargner la souffrance",
+      "Perfectionniste, maniaque du rangement, difficulté à recevoir",
+      "Craint l'autorité et vit les commandements comme un traumatisme",
+      "Cache son malheur en relativisant, utilise le rire pour masquer",
+      "Demande rarement de l'aide, exigeant avec lui-même",
+    ],
+    resilience:[
+      "Prendre conscience de sa blessure, l'accepter et pardonner",
+      "Être moins perfectionniste, se donner le droit à l'erreur",
+      "Se donner le droit d'éprouver des émotions et sentiments",
+      "Comprendre la différence entre morale et éthique",
+      "Pardonner à ses parts et leur donner l'Amour déjà en Soi",
+    ],
+    question:"As-tu vraiment besoin d'être parfait pour te donner le droit à la vie et aux plaisirs ?"
+  },
+  {
+    num:6, name:"Complaisance", color:"#2e86ab", chakra:"Chakra 1 & 4",
+    archange:"—", couleur:"—",
+    croyance:"Je dois m'adapter pour plaire et être accepté",
+    masque:"Le Complaisant · L'Effacé",
+    apparition:"En lien avec l'injustice",
+    organe:"Chakra 1 — Racine · Chakra 4 — Cœur",
+    identification:[
+      "S'accommode aux goûts et sentiments de l'autre pour lui plaire",
+      "Perd son identité dans la relation à l'autre",
+      "Difficulté à affirmer ses propres besoins et désirs",
+      "Accepte des situations contraires à ses valeurs profondes",
+    ],
+    resilience:[
+      "Être sur son identité karmique et transgénérationnelle — être Soi-même",
+      "Choisir et décider de manière volontaire d'agir",
+      "Pardonner à ses parts et leur donner l'Amour déjà en Soi",
+      "Les 13 phases du Deuil dans le chemin de guérison",
+    ],
+    question:"As-tu bien conscience des conséquences de la complaisance ?"
+  },
+  {
+    num:7, name:"Maltraitance", color:"#1a237e", chakra:"Chakra 3 — Plexus Solaire",
+    archange:"Mickaël — Celui qui est comme Dieu", couleur:"Indigo",
+    croyance:"Je suis sans aucune valeur",
+    masque:"Le Narcissique (en protection)",
+    apparition:"À partir de 6 ans environ",
+    organe:"Glande pinéale · Cellule Mère",
+    identification:[
+      "Maltraitance réelle ou irréelle : physique, psychologique, émotionnelle",
+      "Sabotage de soi, procrastination — remettre au lendemain",
+      "Peur de mal faire et d'être puni",
+      "Besoin de sécurité pour s'apaiser",
+    ],
+    resilience:[
+      "La Bienveillance envers soi-même et envers l'autre",
+      "L'action simple dans l'instant présent",
+      "Pardonner à ses parts et leur donner l'Amour déjà en Soi",
+      "Les 13 phases du Deuil dans le chemin de guérison",
+    ],
+    question:"Laisserais-tu l'intellect égotique dominer ta vie ?"
+  },
+  {
+    num:8, name:"Séparation", color:"#1565c0", chakra:"Chakra 7 — Couronne",
+    archange:"Rémiel — Miséricorde de Dieu", couleur:"Bleu",
+    croyance:"Je ne peux compter que sur moi",
+    masque:"Le Solitaire (positif) · L'Isolé (négatif)",
+    apparition:"Au moment de l'incarnation et de la naissance",
+    organe:"Glande pituitaire / Hypophyse",
+    origine:"La blessure de Séparation, ou blessure du Paradis perdu, est provoquée par la matrice artificielle lors de la capture électronique de l'Être, dans des cycles d'existences sur La Terre. La perte de mémoire, l'implantation de faux souvenirs, l'hypnose, déséquilibre l'Être. La réparation, la guérison de cette blessure originelle favorise la réparation des autres blessures et la reconnexion au divin, à travers le Centrage, le Cœur Ouvert Connecté.",
+    identification:[
+      "Grand sentiment de vide vécu comme douleur et non-sens",
+      "Attitude idéaliste, chemin vers la spiritualité",
+      "Installation de l'individualité séparée",
+      "Manque d'unité, de projet de vie, de sens de la vie",
+    ],
+    resilience:[
+      "Prendre conscience de son état et le voir comme un processus",
+      "Accepter d'avoir mal et de faire des erreurs, s'aimer malgré tout",
+      "Se pardonner ses imperfections, erreurs, faiblesses",
+      "Accepter sa blessure sans accuser ni culpabiliser",
+      "Se responsabiliser sur ses choix, décisions, actions en Conscience",
+    ],
+    question:"Est-il utile d'ignorer davantage de divin en Soi ?"
   }
-  function draw(){
-    ctx.clearRect(0,0,c.width,c.height);
-    stars.forEach(s=>{
-      s.o+=s.s*s.d; if(s.o>=1||s.o<=0) s.d*=-1;
-      ctx.beginPath(); ctx.arc(s.x,s.y,s.r,0,Math.PI*2);
-      ctx.fillStyle=`rgba(201,168,76,${s.o})`; ctx.fill();
-    });
-    requestAnimationFrame(draw);
-  }
-  window.addEventListener('resize',resize);
-  resize(); draw();
-})();
+];
 
-// ── NAV ──
-function showSection(id){
-  document.querySelectorAll('.section').forEach(s=>s.classList.remove('active'));
-  document.querySelectorAll('.nav-links button').forEach(b=>b.classList.remove('active'));
+const phases = [
+  {num:1, title:"Le Choc", text:"La sidération, la stupéfaction. L'Être Humain est dans l'incapacité momentanée de réaliser ce qui arrive. Il est incapable de réfléchir et d'analyser, pour une durée allant de quelques minutes à plusieurs jours, voire plus s'il y a traumatisme."},
+  {num:2, title:"Le Déni — Le Refus", text:"« Ce n'est pas possible, ce n'est pas vrai. » Mécanisme de défense du Moi qui consiste à nier une perception traumatisante de la réalité intérieure ou extérieure."},
+  {num:3, title:"La Douleur", text:"La douleur est transitoire mais parfois envahissante. Elle est indispensable à l'évacuation du trop-plein d'énergie émotionnelle. Il est nécessaire qu'elle soit exprimée dans les 24-48h pour éviter qu'elle ne se transforme en souffrance. Commencer à respirer en conscience."},
+  {num:4, title:"La Culpabilité — Le Jugement", text:"L'individu se sent coupable d'une faute réelle ou imaginaire et se juge lui-même fautif. Phase la plus dangereuse : les fortes douleurs physiques et énergétiques peuvent dévier en ressassements et en souffrances."},
+  {num:5, title:"La Colère", text:"Vive émotion se traduisant par une violente réaction physique et psychique. Difficile de se réaliser sous son emprise. Il y a la responsabilité en tant qu'Être Humain en Souveraineté pour évacuer la culpabilité et le jugement."},
+  {num:6, title:"La Négociation — Le Marchandage", text:"Ultime effort pour improviser une négociation sur la base d'événements qui n'ont plus cours. On marchande la réalité au regard d'une factualité disparue, ce qui peut créer des biais d'illusions et des incompréhensions néfastes."},
+  {num:7, title:"La Peur — La Tristesse — La Dépression", text:"État affectif fait d'appréhension et de trouble. Le vertige de la nouvelle situation plonge dans une terreur intime. La tristesse est finalement le début de l'acceptation d'une nouvelle situation : la première reconnaissance de son inéluctabilité."},
+  {num:8, title:"L'Acceptation — La Quête de Sens", text:"Début de l'intégration de la réalité de manière consciente. Attention : si il y a résignation au lieu d'acceptation, le risque de rechute est possible. Accepter est différent de se résigner. Accepter en Conscience dans la Compréhension juste."},
+  {num:9, title:"La Libération — Le Pardon", text:"L'état où l'on se trouve libéré, souvent dans une prise de conscience intellectuelle qui autorise une prise de conscience émotionnelle. Il est temps de mettre en pratique les actions qui libèrent les énergies des blessures causes."},
+  {num:10, title:"Le Nettoyage", text:"Phase active pour rendre net, propre en se débarrassant de tout ce qui salit l'être humain. Il est temps d'accéder à des mémoires anciennes, des sphères karmiques, transgénérationnelles ou des 8 blessures causes pour aller vers les primaires."},
+  {num:11, title:"La Purification", text:"Pratique Spirituelle consciente et éclairée destinée à effacer une souillure physique ou morale. C'est l'instant du choix individuel de l'accès au Cœur Pur Ouvert Connecté à l'Univers, à l'Amour."},
+  {num:12, title:"La Réparation", text:"Phase active pour se reformer, se régénérer, dans le rétablissement du schéma de santé initial global. Le chemin de guérison est entamé. Il est temps de réparer ce qui a été blessé sur le plan physique, énergétique et spirituel."},
+  {num:13, title:"La Construction", text:"Phase de mise en œuvre. Le changement est intégré et il est temps de le vivre, d'y rechercher de nouveaux avantages, de continuer à se construire en tant qu'Être Humain bienveillant vivant."}
+];
+
+const healingSteps = [
+  {num:1, title:"Devenir conscient du ou des masques que tu portes",
+   text:"Accepte la blessure comme une partie de toi-même. La première étape est d'accepter cette possibilité. Construire son bouclier de protection est un acte héroïque, mais cet acte a déjà rempli sa fonction. Une fois que la plaie est visible, il est temps de penser à la Réparation, à Guérir. Accepter nos blessures aide à vouloir évoluer et accepter le changement en soi-même."},
+  {num:2, title:"Éprouver la révolte face à la résistance — Accepter sa responsabilité",
+   text:"La volonté et la décision de surmonter nos blessures est la première étape vers la patience, la compassion et la compréhension de nous-mêmes. Accepte le fait que ce que tu crains ou reproches, tu te le fais à toi-même et aux autres. Parfois, nous reportons nos attentes vitales sur les autres, espérant qu'ils remplacent nos besoins."},
+  {num:3, title:"Se donner le droit d'avoir souffert — et avoir compassion",
+   text:"Autorise-toi à être en colère contre ceux qui ont alimenté ta blessure — dans la Respiration volontaire en Conscience. Se sentir coupable rend difficile le pardon. La culpabilité est à accepter et mettre de côté ; la responsabilité est nécessaire pour avancer. Les gens qui blessent portent souvent une profonde douleur en eux-mêmes."},
+  {num:4, title:"Redevenir toi-même — Apprendre l'Amour de Soi",
+   text:"Tu n'as plus besoin de porter les masques pour te protéger. Tu acceptes d'avoir mal ou de faire mal. Tu acceptes le passé, la vie telle qu'elle est, et tu apprends l'AMOUR DE SOI. S'aimer est le droit d'être celui que tu es et de t'accepter. L'amour véritable est l'expérience d'être soi-même dans l'Être Humain en souveraineté."},
+];
+
+const accords = [
+  {title:"Que votre parole soit impeccable", text:"Parlez avec intégrité. Dites ce que vous pensez. N'utilisez pas la parole contre vous-même ou pour médire sur autrui."},
+  {title:"Ne réagissez à rien de façon individuelle", text:"Ce que les autres disent et font est une projection de leur propre réalité. Lorsque vous en êtes immunisé, vous n'êtes plus victime de souffrances inutiles."},
+  {title:"Ne faites aucune supposition", text:"Ayez le courage de poser des questions et d'exprimer vos vrais désirs et besoins. Communiquez clairement pour éviter tristesse, malentendus et drames."},
+  {title:"Faites toujours de votre mieux", text:"Votre « mieux » change d'instant en instant. Faites simplement de votre mieux et vous éviterez de vous juger, de vous culpabiliser et d'avoir des regrets inutiles."},
+  {title:"Soyez sceptique, apprenez à écouter avec bienveillance", text:"Utilisez la force du doute positif pour remettre en question ce que vous entendez. Écoutez l'intention sous-tendant les mots."},
+];
+
+const pratiqueItems = [
+  {icon:"💧", title:"L'eau et la mémoire", text:"L'eau est le véhicule de la mémoire dans le monde physique. Bois beaucoup selon tes vrais besoins."},
+  {icon:"🌬️", title:"Respiration consciente", items:["Pratique la Respiration Volontaire en Conscience en Présence en Silence","Respirer en conscience canalise la colère vers l'expression juste","La douleur exprimée dans les 24-48h évite de se transformer en souffrance"]},
+  {icon:"🌿", title:"Nourritures essentielles", items:["Tu es ce que tu manges et tu vibres ce que tu digères","Conscience des substances néfastes : lectines, nanoparticules, stress négatif","Prendre conscience des drogues licites : sucre raffiné, alcool, tabac"]},
+  {icon:"🪞", title:"Effet Miroir", text:"L'autre est notre propre miroir et nous sommes son miroir en résonance. Ce que je remarque chez l'autre révèle ce qui est en moi."},
+  {icon:"💛", title:"Estime de Soi", items:["L'être humain a 5% de conscience environ — qui augmente selon la pratique en Pleine Conscience","Dans les choix : la Volonté compte pour 5%, l'Imagination pour 95%","Critères de décision : Oui à la Vérité, oui à la Beauté, oui à la Santé, oui au Bonheur"]},
+  {icon:"🧠", title:"Douleur vs Souffrance", text:"La Douleur est transitoire et nécessaire. La Souffrance est un ressassement du mental. Tout ce qui est inexprimé s'imprime dans le corps physique au bout de quelques heures, jours, mois ou années."},
+];
+
+const illusions = [
+  "L'illusion de croire que la vie s'organise par mon intelligence alors que c'est l'Univers qui organise ma vie (faux sentiment de culpabilité)",
+  "L'illusion de croire être un individu isolé — différent de solitaire",
+  "L'illusion de la permanence",
+  "L'illusion de croire en l'âme sœur (bonheur ou malheur)",
+  "L'illusion de croire qu'il existe un état en dehors de la souffrance, une béatitude libérée de toute douleur",
+];
+
+// ─── BUILD UI ────────────────────────────────────────────────────────────────
+function buildStars(){
+  const s=document.getElementById('stars');
+  for(let i=0;i<60;i++){
+    const st=document.createElement('div');
+    st.className='star';
+    const size=Math.random()*2+1;
+    st.style.cssText=`width:${size}px;height:${size}px;left:${Math.random()*100}%;top:${Math.random()*100}%;--d:${2+Math.random()*4}s;--delay:${Math.random()*5}s`;
+    s.appendChild(st);
+  }
+}
+
+let currentWound=0;
+function buildWounds(){
+  const tabs=document.getElementById('woundTabs');
+  wounds.forEach((w,i)=>{
+    const t=document.createElement('div');
+    t.className='wound-tab'+(i===0?' active':'');
+    t.innerHTML=`<span class="wound-dot" style="background:${w.color}"></span>${w.num}. ${w.name}`;
+    t.onclick=()=>selectWound(i);
+    tabs.appendChild(t);
+  });
+  renderWound(0);
+}
+
+function selectWound(i){
+  currentWound=i;
+  document.querySelectorAll('.wound-tab').forEach((t,j)=>t.classList.toggle('active',j===i));
+  renderWound(i);
+}
+
+function renderWound(i){
+  const w=wounds[i];
+  const colorA=w.color+'33', colorB=w.color+'66';
+  document.getElementById('woundDetail').innerHTML=`
+  <div class="wound-detail">
+    <div class="wound-header" style="border-top:3px solid ${w.color}">
+      <div>
+        <div class="wound-title">${w.num}. Blessure de ${w.name}</div>
+        <div class="wound-croyance">« ${w.croyance} »</div>
+        <div class="wound-badges" style="margin-top:.8rem">
+          <span class="badge" style="background:${colorA};border-color:${colorB};color:${w.color}">🎭 ${w.masque}</span>
+        </div>
+      </div>
+      <div class="wound-number" style="color:${colorA}">${w.num}</div>
+    </div>
+    ${w.origine?`<div style="padding:1.2rem 2rem;border-bottom:1px solid rgba(201,168,76,0.12);background:rgba(201,168,76,0.04)"><p style="font-family:'Cinzel',serif;font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;color:var(--gold);margin-bottom:.6rem">Origine</p><p style="font-size:.96rem;color:var(--cream2);line-height:1.7;font-style:italic">${w.origine}</p></div>`:''}
+    <div class="wound-body">
+      <div class="wound-col">
+        <h4>Identification</h4>
+        <ul>${w.identification.map(s=>`<li>${s}</li>`).join('')}</ul>
+      </div>
+      <div class="wound-col">
+        <h4>Voie de Résilience</h4>
+        <ul>${w.resilience.map(s=>`<li>${s}</li>`).join('')}</ul>
+      </div>
+    </div>
+    <div class="wound-meta">
+      <div class="meta-item">
+        <div class="meta-label">Chakra</div>
+        <div class="meta-value">${w.chakra}</div>
+      </div>
+      <div class="meta-item">
+        <div class="meta-label">Archange</div>
+        <div class="meta-value">${w.archange}</div>
+      </div>
+      <div class="meta-item">
+        <div class="meta-label">Couleur</div>
+        <div class="meta-value"><span class="meta-swatch" style="background:${w.color}"></span>${w.couleur}</div>
+      </div>
+      <div class="meta-item">
+        <div class="meta-label">Organe / Glande</div>
+        <div class="meta-value">${w.organe}</div>
+      </div>
+      <div class="meta-item">
+        <div class="meta-label">Apparition</div>
+        <div class="meta-value">${w.apparition}</div>
+      </div>
+    </div>
+    <div class="wound-footer">
+      <div class="wound-question">❓ ${w.question}</div>
+    </div>
+  </div>`;
+}
+
+function buildPhases(){
+  const list=document.getElementById('phasesList');
+  phases.forEach((p,i)=>{
+    const wrap=document.createElement('div');
+    const conn=i<phases.length-1?'<div class="phase-connector"></div>':'';
+    wrap.innerHTML=`
+    <div class="phase-item" onclick="togglePhase(this)">
+      <div class="phase-num">${p.num}</div>
+      <div class="phase-content">
+        <div class="phase-title">${p.title}</div>
+        <div class="phase-text">${p.text}</div>
+      </div>
+    </div>${conn}`;
+    list.appendChild(wrap);
+  });
+}
+
+function togglePhase(el){
+  el.classList.toggle('open');
+}
+
+function buildHealing(){
+  const c=document.getElementById('healingSteps');
+  healingSteps.forEach(s=>{
+    c.innerHTML+=`
+    <div class="step-card" data-num="${s.num}">
+      <h3>${s.num}. ${s.title}</h3>
+      <p>${s.text}</p>
+    </div>`;
+  });
+  const ag=document.getElementById('acordsGrid');
+  accords.forEach(a=>{
+    ag.innerHTML+=`
+    <div class="accord-card">
+      <h4>${a.title}</h4>
+      <p>${a.text}</p>
+    </div>`;
+  });
+}
+
+function buildPratique(){
+  const pg=document.getElementById('pratiqueGrid');
+  pratiqueItems.forEach(p=>{
+    let body=p.text?`<p>${p.text}</p>`:`<ul>${p.items.map(i=>`<li>${i}</li>`).join('')}</ul>`;
+    pg.innerHTML+=`
+    <div class="prat-card">
+      <h3>${p.icon} ${p.title}</h3>
+      ${body}
+    </div>`;
+  });
+  const il=document.getElementById('illusionsList');
+  illusions.forEach((ill,i)=>{
+    il.innerHTML+=`<div class="illusion-item"><strong style="color:var(--gold);font-family:'Cinzel',serif">${i+1}.</strong> ${ill}</div>`;
+  });
+}
+
+function showSection(id, btn){
+  document.querySelectorAll('section').forEach(s=>s.classList.remove('active'));
   document.getElementById(id).classList.add('active');
-  document.getElementById('btn-'+id).classList.add('active');
+  document.querySelectorAll('.nav-btn').forEach(b=>b.classList.remove('active'));
+  if(btn) btn.classList.add('active');
   window.scrollTo({top:0,behavior:'smooth'});
 }
 
-// ── BLESSURES ──
-function showWound(n){
-  document.querySelectorAll('.wound-card').forEach(c=>c.classList.remove('active'));
-  document.querySelectorAll('.wound-tab').forEach(t=>t.classList.remove('active'));
-  document.getElementById('wound-'+n).classList.add('active');
-  document.querySelectorAll('.wound-tab')[n-1].classList.add('active');
-}
-
-// ── PHASES ──
-const phases = [
-  ["Le Choc", "L'annonce ou la prise de conscience brutale. Le système se fige, incapable d'intégrer la réalité. Le corps protège le mental en entrant en état de sidération."],
-  ["Le Déni", "Le refus instinctif de la réalité. \"Ce n'est pas possible, ce n'est pas vrai.\" Une forme de protection temporaire essentielle à la survie psychique."],
-  ["La Colère", "L'énergie vitale qui se rebelle contre la perte. Elle est saine et nécessaire — elle doit être exprimée, canalisée, jamais réprimée."],
-  ["La Tristesse", "La descente dans le cœur de la douleur. Les larmes nettoient l'âme. Permettre la tristesse sans s'y noyer est l'art de cette phase."],
-  ["La Culpabilité", "Les questions du \"et si j'avais...\" Le juge intérieur s'active. Cette phase invite à distinguer responsabilité saine et culpabilité toxique."],
-  ["La Peur", "La rencontre avec l'inconnu, la perte de repères. \"Qui suis-je sans cela ? Comment vais-je survivre ?\" Une invitation à l'ancrage."],
-  ["La Honte", "La croyance que l'on méritait cette perte ou que l'on est fondamentalement défectueux. La honte se cache et se guérit dans la connexion."],
-  ["La Négociation", "La tentative de reprendre contrôle. Promesses, rituels, prières intenses. L'âme cherche à inverser ce qui est."],
-  ["La Dépression", "Le creux le plus profond. L'énergie se retire pour permettre une transformation profonde. Ce n'est pas une fin — c'est une chrysalide."],
-  ["L'Acceptation", "Non pas la résignation, mais l'ouverture à ce qui est. \"Oui, c'est arrivé.\" La réalité est enfin intégrée sans résistance."],
-  ["La Compréhension", "Le sens commence à émerger. \"Pourquoi cela m'a-t-il été donné ?\" La blessure révèle ses enseignements profonds."],
-  ["La Reconstruction", "Rebâtir, mais différemment. L'identité se réorganise autour d'une vérité plus profonde de soi-même."],
-  ["L'Intégration", "La blessure devient sagesse. La cicatrice est honorée. L'être sort transformé, plus profond, plus lumineux, plus libre."]
+const breathRhythms = [
+  {reps:20, i:4,  h:16, e:8,  perDay:3, duration:"3 jours"},
+  {reps:20, i:5,  h:20, e:10, perDay:3, duration:"13 jours"},
+  {reps:20, i:8,  h:32, e:16, perDay:3, duration:"13 jours"},
+  {reps:20, i:10, h:40, e:20, perDay:3, duration:"13 jours"},
+  {reps:4,  i:16, h:64, e:32, perDay:4, duration:"13 jours"},
+  {reps:10, i:16, h:64, e:32, perDay:4, duration:"13 jours"},
+  {reps:20, i:16, h:64, e:32, perDay:4, duration:"20 jours"},
 ];
-
-const pl = document.getElementById('phases-list');
-phases.forEach(([title,body],i)=>{
-  pl.innerHTML += `<div class="phase-item" id="phase-${i}">
-    <div class="phase-header" onclick="togglePhase(${i})">
-      <div class="phase-num">${i+1}</div>
-      <div class="phase-title">${title}</div>
-      <div class="phase-arrow">▼</div>
-    </div>
-    <div class="phase-body">${body}</div>
-  </div>`;
-});
-
-function togglePhase(n){
-  const item = document.getElementById('phase-'+n);
-  item.classList.toggle('open');
+function buildBreathTable(){
+  const tb=document.getElementById('breathTable');
+  if(!tb)return;
+  breathRhythms.forEach((r,idx)=>{
+    const isLast=idx===breathRhythms.length-1;
+    const bg=isLast?'rgba(201,168,76,0.1)':'transparent';
+    tb.innerHTML+=`<tr style="border-bottom:1px solid rgba(201,168,76,0.08);background:${bg}">
+      <td style="padding:.45rem .7rem;color:var(--cream2);font-family:'Cinzel',serif;font-size:.85rem;font-weight:500">${r.reps}×</td>
+      <td style="text-align:center;padding:.45rem .7rem;color:var(--cream2)">${r.i} s</td>
+      <td style="text-align:center;padding:.45rem .7rem;color:var(--cream2)">${r.h} s</td>
+      <td style="text-align:center;padding:.45rem .7rem;color:var(--cream2)">${r.e} s</td>
+      <td style="text-align:center;padding:.45rem .7rem;color:var(--muted)">${r.perDay}×/j</td>
+      <td style="text-align:center;padding:.45rem .7rem;color:var(--gold);font-size:.85rem">${r.duration}</td>
+    </tr>`;
+  });
 }
 
-// Nav cards click home
-document.querySelectorAll('.home-card').forEach((c,i)=>{
-  const sections=['accueil','blessures','phases','guerison'];
-  c.addEventListener('click',()=>showSection(sections[i]));
-});
+// Init
+buildStars();
+buildWounds();
+buildPhases();
+buildHealing();
+buildPratique();
+buildBreathTable();
 </script>
 
-<div id="install-btn" style="display:none;position:fixed;bottom:1.5rem;right:1.5rem;z-index:999;
+<div id="installBtn" style="display:none;position:fixed;bottom:1.5rem;right:1.5rem;z-index:999;
   background:rgba(10,22,40,0.96);border:1px solid rgba(201,168,76,0.5);
   border-radius:50px;padding:.6rem 1.2rem;cursor:pointer;
-  display:flex;align-items:center;gap:.5rem;box-shadow:0 4px 20px rgba(0,0,0,0.5);
+  align-items:center;gap:.5rem;box-shadow:0 4px 20px rgba(0,0,0,0.5);
   font-family:Cinzel,serif;font-size:.78rem;letter-spacing:.06em;color:#c9a84c;
   text-transform:uppercase;animation:pulseBtn 2s ease-in-out infinite" onclick="installApp()">
   <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#c9a84c" stroke-width="2"><path d="M12 2v13m0 0l-4-4m4 4l4-4M2 17v2a2 2 0 002 2h16a2 2 0 002-2v-2"/></svg>
@@ -1083,26 +1004,34 @@ document.querySelectorAll('.home-card').forEach((c,i)=>{
 </div>
 <style>@keyframes pulseBtn{0%,100%{box-shadow:0 4px 20px rgba(0,0,0,0.5)}50%{box-shadow:0 4px 24px rgba(201,168,76,0.35)}}</style>
 <script>
-let deferredPrompt;
 if('serviceWorker' in navigator){
-  window.addEventListener('load',()=>{
-    navigator.serviceWorker.register('./sw.js').then(r=>console.log('SW OK',r.scope)).catch(e=>console.log('SW err',e));
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('./sw.js')
+      .then(r => console.log('SW registered:', r.scope))
+      .catch(e => console.log('SW error:', e));
   });
 }
+let deferredPrompt;
 window.addEventListener('beforeinstallprompt', e => {
   e.preventDefault();
   deferredPrompt = e;
-  document.getElementById('install-btn').style.display = 'flex';
+  const btn = document.getElementById('installBtn');
+  if(btn) btn.style.display = 'flex';
+});
+window.addEventListener('appinstalled', () => {
+  const btn = document.getElementById('installBtn');
+  if(btn) btn.style.display = 'none';
+  deferredPrompt = null;
 });
 function installApp(){
-  if(!deferredPrompt) return;
-  deferredPrompt.prompt();
-  deferredPrompt.userChoice.then(r=>{
-    if(r.outcome==='accepted') document.getElementById('install-btn').style.display='none';
-    deferredPrompt=null;
-  });
+  if(deferredPrompt){
+    deferredPrompt.prompt();
+    deferredPrompt.userChoice.then(c => {
+      deferredPrompt = null;
+      document.getElementById('installBtn').style.display = 'none';
+    });
+  }
 }
-window.addEventListener('appinstalled',()=>{ document.getElementById('install-btn').style.display='none'; });
 </script>
 </body>
 </html>
